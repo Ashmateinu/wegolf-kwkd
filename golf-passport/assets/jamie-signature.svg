@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 55" fill="none" role="img" aria-label="Jamie">
+  <g stroke="#25211c" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="2.1" d="M10 19 C17 10 30 6 48 7 C57 7 56 10 45 12 C34 14 31 23 24 36 C18 46 6 45 8 39 C10 34 18 30 23 28"/>
+    <path stroke-width="2.1" d="M25 35 C34 31 42 24 46 23 C50 22 50 27 47 32 C44 38 35 39 36 33 C37 28 46 22 50 24 C54 26 47 35 51 35 C55 35 59 30 62 24 C64 20 65 21 64 25 L61 34 C64 28 70 21 74 23 C77 25 71 32 72 33 C76 27 83 21 87 23 C92 24 82 34 86 34 C93 34 97 25 100 23 C104 21 98 33 100 33 C105 36 114 26 116 23 C121 19 127 21 125 25 C123 29 114 29 114 30 C112 36 125 34 137 25"/>
+    <path stroke-width="1.8" d="M102 17 l2 -3"/>
+    <path stroke-width="1.25" d="M38 47 C68 41 108 40 141 39"/>
+  </g>
+</svg>
