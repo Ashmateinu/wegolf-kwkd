@@ -1,0 +1,97 @@
+/* WG Num reference digit subset, Barlow Condensed SemiBold.
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+@font-face { font-family: "WG Num"; src: url("data:font/woff2;base64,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") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; unicode-range: U+0020,U+002B,U+002D-0039,U+0041-0047,U+004F,U+0054; }

@@ -1,0 +1,379 @@
+:root{--ink:#040000;--orange:#EB521A;--paper:#F2E4D5;--dark:#10100f;--line:rgba(4,0,0,.19);--white:#F2E4D5;--font:"WG Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:dark;font-family:var(--font);font-size:16px}
+*{box-sizing:border-box}body{margin:0;background:#070606;color:var(--white);font-family:var(--font);line-height:1.5}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:4px}button,a{-webkit-tap-highlight-color:transparent}button{border:0;background:none;color:inherit;min-height:44px}a{color:inherit}.app{max-width:430px;min-height:100dvh;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column;position:relative;overflow:hidden;background:linear-gradient(145deg,#110e0c,#070707 55%)}.header{height:52px;padding:0 8px;display:flex;align-items:center;gap:12px}.logo{width:98px;height:auto;display:block}.kicker{font-size:11px;letter-spacing:.12em;border-left:1px solid #615852;padding-left:12px;white-space:nowrap}.header .tools{margin-left:auto;display:flex;gap:3px}.iconbutton{display:grid;place-items:center;width:44px;min-height:44px}.iconbutton img{height:20px;width:20px;filter:invert(1)}.icon{width:21px;height:21px;display:block;flex:none}.headsmall{font-size:12px;color:#bdb0a4}.start{padding:32px 8px 16px;display:flex;flex-direction:column;gap:24px;flex:1}.hero{width:100%;height:auto;display:block}.portrait{height:56px;width:56px;object-fit:cover;border-radius:50%;border:1px solid #b95132}.opening-profile{display:flex;align-items:center;gap:12px}.opening-profile strong{font-size:18px}.facts{font-size:13px;color:#bcb2ab}.bubble{background:#20201e;color:var(--white);padding:16px 18px;max-width:94%;border-radius:18px 5px 18px 5px;line-height:1.65;font-size:16px}.bubble p{margin:0}.actions{display:grid;gap:12px;margin-top:auto}.primary{min-height:48px;background:var(--orange);color:var(--ink);font-weight:600;letter-spacing:.02em;padding:12px 24px;clip-path:polygon(3% 0,100% 0,97% 100%,0 100%);text-align:center;transition:filter 150ms,transform 150ms}.primary:active{transform:scale(.985);filter:brightness(.88)}.secondary{border:1px solid #48413c;color:var(--white);border-radius:8px;padding:10px 16px}.start h1,.flow h1{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.25;margin:0}.start .sub{color:#bdb1a8;font-size:14px}.flow{padding:24px 8px;display:flex;flex-direction:column;gap:20px;flex:1}.flow label{font-size:13px;font-weight:600;display:block;margin-bottom:6px}.flow input,.flow select,.flow textarea{width:100%;padding:12px 14px;background:#1a1918;border:1px solid #4b433d;border-radius:6px;color:var(--white);min-height:48px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}.formgrid .full{grid-column:1/-1}.muted{font-size:13px;color:#bfb3a6}.cover-stage{padding:24px 8px;flex:1;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}.cover-stage h1{margin:0;font-size:24px;line-height:1.35;font-weight:600}.cover-stage .sub{margin:0;font-size:14px;color:#b7a99d}.cover-art{width:min(100%,340px);aspect-ratio:88/125;overflow:hidden;position:relative;border-radius:11px;box-shadow:0 20px 50px #000;background:#131313}.cover-art img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}.cover-art:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #816d584f;pointer-events:none}.cover-stage .primary{width:100%;margin-top:auto}.press{animation:press .8s ease-out both}.opening{animation:opening .6s ease both}.tabs{display:flex;gap:16px;overflow:auto;margin:8px 8px 12px;padding:0 0 8px;scrollbar-width:none;border-bottom:1px solid #322c29}.tabs button{flex:none;white-space:nowrap;font-size:13px;color:#c9bdb0;font-weight:400;min-height:40px;padding:0 2px;position:relative}.tabs button[aria-selected=true]{color:var(--paper);font-weight:600}.tabs button[aria-selected=true]::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--orange);border-radius:2px}.book-shell{position:relative;flex:1;display:flex;min-height:0;padding:2px;border-radius:17px;background:#1c1917;box-shadow:1px 0 0 1px #b94b21,0 7px 40px #0006}.page{color:var(--ink);background:var(--paper);border-radius:14px;position:relative;overflow:hidden;padding:24px;display:flex;flex:1;flex-direction:column;min-height:550px;box-shadow:inset 0 0 0 1px #e9d9c9;background-image:radial-gradient(#a2865e08 0.6px,transparent 0.7px);background-size:5px 5px;touch-action:pan-y}.page.turn{animation:page-turn .31s ease-out both;transform-origin:left center}.page-head{display:flex;align-items:start;justify-content:space-between;margin-bottom:24px;gap:12px}.page h1{font-size:22px;line-height:1.3;letter-spacing:-.025em;font-weight:600;margin:0}.num{font-family:"WG Num","Barlow Condensed",sans-serif;display:inline-block;transform:skewX(-9.73deg);font-weight:600;font-variant-numeric:tabular-nums}.page-no{font-size:16px;color:#a84d28}.paper-note{font-size:12px;color:#63554a;letter-spacing:.02em}.profile-top{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center;margin-bottom:28px}.portrait-paper{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block}.signature{font-family:"Segoe Script","Bradley Hand","Snell Roundhand",cursive;font-size:30px;font-style:italic;line-height:1.35;margin:4px 0 0;letter-spacing:-.03em}.profile-top h2{font-weight:600;font-size:20px;margin:0 0 4px}.data-list{display:grid;margin:0}.data-row{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;min-height:40px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.data-row dt{font-size:13px;color:#64584d;font-weight:400}.data-row dd{margin:0;font-weight:600}.row{width:100%;display:flex;text-align:left;align-items:center;gap:12px;padding:13px 0;min-height:54px;border-bottom:1px solid var(--line);color:var(--ink);background:none}.row:first-of-type{border-top:1px solid var(--line)}.row .text{flex:1}.row strong{font-size:15px;font-weight:600;display:block}.row small{color:#6e6157;font-size:12px;display:block;margin-top:2px}.row .chev{width:16px;height:16px}.row:active{background:#e7d3be}.block{margin:26px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px}.block h2{font-size:17px;margin:0 0 4px;font-weight:600}.block p{margin:0;color:#6e6157;font-size:14px}.badge{font-size:12px;border:1px solid #9d8269;border-radius:4px;padding:5px 9px;color:#725542;white-space:nowrap}.page-bottom{margin-top:auto;padding-top:24px}.page-bottom .primary{width:100%;font-size:15px}.stamp-area{display:grid;grid-template-columns:1fr 110px;align-items:center;margin-bottom:24px;min-height:110px}.date{font-size:29px;line-height:1.05;color:var(--ink)}.stamp{border:2px solid #a24729;outline:1px dashed #a24729;outline-offset:-6px;width:100px;height:100px;display:grid;align-content:center;justify-items:center;border-radius:50%;transform:rotate(-8deg);color:#9d442c;gap:4px;text-align:center}.stamp .icon{width:30px;height:30px}.stamp strong{font-size:12px;letter-spacing:.08em}.stamp small{font-size:10px}.stamp.new{animation:land .5s ease-out both}.blank-stamp{height:104px;width:104px;border:1px dashed #a58d77;border-radius:50%;display:grid;place-items:center;color:#7e6b59;font-size:13px;text-align:center}.empty{flex:1;min-height:96px;display:grid;place-items:center;color:#9b8876;font-size:14px}.empty img{opacity:.4;width:40px;height:40px}.journey-note{font-size:14px;color:#625247;margin:12px 0;line-height:1.6}.foot{display:flex;justify-content:space-between;align-items:center;margin:8px 8px 0;gap:12px;color:#aa9e93;font-size:12px}.foot button{min-width:44px}.foot .nav-icons{display:flex;gap:8px}.foot .nav-icons button{padding:0 8px}.foot .nav-icons .icon{filter:invert(1);width:18px}.dialog-sheet{color:var(--ink)}dialog{border:0;border-radius:16px;max-width:min(92vw,390px);width:100%;padding:24px;color:var(--ink);background:var(--paper);box-shadow:0 20px 60px #0009}dialog::backdrop{background:#000a}dialog h2{font-size:21px;font-weight:600;margin:0 0 16px}dialog p{font-size:15px;line-height:1.6}dialog label{font-size:14px;display:block;margin:12px 0 8px}dialog input,dialog textarea,dialog select{display:block;width:100%;background:#fffbf3;border:1px solid #9c8c7c;color:#040000;border-radius:4px;padding:11px;min-height:44px}dialog button.primary{width:100%;margin-top:16px}dialog .secondary{width:100%;color:#040000;border:1px solid #a49789;margin-top:12px}.hint{font-size:12px;color:#7a6857}.demo-label{font-size:12px;color:#9a8e82;text-align:center;margin:12px 0 0}.mini-card{border:1px solid #b7a591;display:flex;align-items:center;gap:12px;padding:16px;margin:14px 0}.mini-card img{width:56px;height:56px;object-fit:cover}.mini-card strong{display:block}.step{color:#d47c4b;font-size:13px;letter-spacing:.06em}.success{font-size:14px;color:#286344;font-weight:600}.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#040000;color:#f2e4d5;border:1px solid #eb521a;padding:12px 18px;border-radius:8px;z-index:20;max-width:90vw}.reviewbar{margin:8px;display:flex;align-items:center;gap:8px;font-size:12px;color:#9d9186}.reviewbar select{background:#191816;color:#f2e4d5;border:1px solid #62574e;min-height:36px;padding:6px 8px;border-radius:4px}.reviewbar button{min-height:36px}.loading{opacity:.6}.nowrap{white-space:nowrap}
+@keyframes page-turn{from{opacity:.35;transform:perspective(1100px) rotateY(-12deg) translateX(5px)}to{opacity:1;transform:none}}@keyframes opening{from{transform:perspective(900px) rotateY(0)}to{transform:perspective(900px) rotateY(-70deg);opacity:.1}}@keyframes press{0%{transform:scale(.97);opacity:.4}65%{transform:scale(1.015);opacity:1}100%{transform:scale(1)}}@keyframes land{from{opacity:0;transform:scale(1.3) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(-8deg)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}@media(max-width:359px){.app{padding-left:12px;padding-right:12px}.page{padding:20px}.header{padding:0}.kicker{font-size:10px}.page h1{font-size:20px}.profile-top{gap:12px}.logo{width:88px}.tabs{gap:12px}}@media(min-width:600px){body{background:#171615}.app{min-height:100vh;box-shadow:0 0 80px #000} .page{min-height:580px}}
+.cover-art img{width:175%;height:auto;max-width:none;position:absolute;left:50%;top:0;transform:translateX(-50%);object-fit:unset}.foot button:disabled{opacity:.25;cursor:default}.tabs button{min-height:44px}.page .row .text{min-width:0;overflow-wrap:anywhere}.avatar-placeholder{width:100%;aspect-ratio:1;background:#e1cbb6;display:grid;place-items:center}.avatar-placeholder .icon{width:45px;height:45px}.signature{color:#25211c}.row small{font-size:13px}.page-bottom .primary{min-height:48px}
+/* Use the original WEGOLF flag master and responsive contour geometry. */
+.primary{clip-path:var(--flag-shape,none);border-radius:0}.primary:focus-visible{outline:0;filter:drop-shadow(0 0 2px #040000);box-shadow:inset 0 0 0 3px #040000}
+.app.is-cinema{padding:0;max-width:none;min-height:100dvh;background:#040000;overflow:hidden}
+.cinema{position:relative;min-height:100dvh;display:grid;place-items:center;isolation:isolate;background:#030303;overflow:hidden;color:#F2E4D5}
+.cinema-book{position:absolute;inset:0;min-height:100%;display:grid;place-items:center;transform-origin:left center;animation:cinema-open 2.35s cubic-bezier(.42,0,.2,1) both}
+.cinema-book img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;max-height:100dvh}
+.cinema-book .light-sweep{pointer-events:none;position:absolute;inset:-30%;background:linear-gradient(110deg,transparent 37%,rgba(255,234,191,.04) 43%,rgba(255,236,198,.2) 48%,rgba(255,224,174,.08) 51%,transparent 57%);mix-blend-mode:screen;transform:translateX(-80%);animation:sweep 2.2s ease-out both}
+.cinema-caption{position:absolute;inset:auto 0 calc(env(safe-area-inset-bottom,0px) + 16px);display:grid;justify-items:center;gap:8px;text-shadow:0 2px 10px #000;text-align:center;padding:20px;background:linear-gradient(transparent,#090909c7);z-index:2}
+.cinema-caption p{font-size:15px;margin:0}.cinema-caption .step{color:#f2e4d5;font-size:11px;letter-spacing:.2em}.cinema-caption button{font-size:13px;color:#f2e4d5;min-height:44px;padding:6px 20px}.cinema-caption{animation:caption-fade 2.35s ease-out both}
+@keyframes sweep{0%{transform:translateX(-80%);opacity:0}15%{opacity:1}72%{opacity:.9}100%{transform:translateX(80%);opacity:0}}
+@keyframes cinema-open{0%{opacity:.5;transform:scale(1.025)}22%,58%{opacity:1;transform:scale(1)}100%{transform:perspective(1000px) rotateY(-82deg);opacity:0}}
+@keyframes caption-fade{0%{opacity:0}22%,70%{opacity:1}100%{opacity:0}}
+@media(min-width:600px){.app.is-cinema{max-width:430px}.cinema-book img{object-fit:cover}}
+.cinema-book img{object-fit:contain;max-width:100%;max-height:100dvh}.cinema-caption{background:linear-gradient(transparent,#030303b8)}
+/* The cover stays still until the actual image is decoded, then opens. */
+.cinema-book,.cinema-caption,.cinema-book .light-sweep{animation:none}
+.cinema-book{opacity:1;transform:none}.cinema-book img{object-fit:contain;max-height:100dvh}
+.cinema-book .light-sweep{opacity:0}.cinema-caption{opacity:1}
+.cinema.ready .cinema-book{animation:cinema-opening-v2 3.9s cubic-bezier(.42,0,.2,1) both}
+.cinema.ready .light-sweep{animation:sweep 3.1s ease-out both}
+.cinema.ready .cinema-caption{animation:caption-v2 3.9s ease-out both}
+@keyframes cinema-opening-v2{0%,58%{opacity:1;transform:scale(1)}100%{transform:perspective(1000px) rotateY(-88deg);opacity:0}}
+@keyframes caption-v2{0%,65%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cinema.ready .cinema-book,.cinema.ready .cinema-caption{animation:none!important}.cinema.ready .light-sweep{display:none}}
+
+/* Visible light pass, then a hinged cover opens onto the actual identity page. */
+.app.is-cinema{position:relative;min-height:100dvh;height:100dvh}
+.intro-inner{position:absolute;inset:0;padding:24px;overflow:hidden;background:#070606}
+.cinema{position:absolute;inset:0;z-index:5;perspective:1500px;background:transparent;min-height:0}
+.cinema-book{background:#040000;transform-origin:0 50%;backface-visibility:hidden;will-change:transform}
+.cinema-book .light-sweep{inset:0;background:linear-gradient(112deg,transparent 24%,rgba(255,221,171,.09) 36%,rgba(255,233,189,.85) 48%,rgba(255,227,183,.38) 56%,transparent 68%);mix-blend-mode:screen}
+.cinema.ready .cinema-book{animation:hinged-reveal 5.2s linear both}
+.cinema.ready .light-sweep{animation:foil-glint .9s ease-in-out both}
+.cinema.ready .cinema-caption{animation:caption-reveal 5.2s linear both}
+@keyframes hinged-reveal{0%,58%{transform:rotateY(0deg);opacity:1}65%{transform:rotateY(-12deg);opacity:1}78%{transform:rotateY(-48deg);opacity:1}94%{transform:rotateY(-89deg);opacity:1}100%{transform:rotateY(-100deg);opacity:0}}
+@keyframes foil-glint{0%{transform:translate3d(-105%,0,5px);opacity:0}15%{opacity:.8}45%{opacity:1}85%{opacity:.8}100%{transform:translate3d(105%,0,5px);opacity:0}}
+@keyframes caption-reveal{0%,55%{opacity:1}65%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cinema.ready .cinema-book,.cinema.ready .cinema-caption{animation:none!important}.cinema.ready .light-sweep{display:none}}
+.cinema-book{display:block;inset:0;min-height:0;overflow:hidden}
+.cinema-book img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;display:block}
+.cinema-caption{top:auto;height:auto;max-height:180px}
+
+/* Physical spine: front and back faces, thickness and an open spread. */
+.cinema{overflow:visible;transform-origin:0 50%;perspective:1050px}
+.cinema-book{overflow:visible;backface-visibility:visible;transform-style:preserve-3d;background:none}
+.cinema-book img,.cinema-book .light-sweep{backface-visibility:hidden}
+.cinema-book img{background:#040000;transform:translateZ(2px)}
+.cinema-book .light-sweep{transform:translateZ(3px)}
+.cover-reverse{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#9b8065 0%,#c1a98e 2%,#e9d9c5 6%,#F2E4D5 19%,#ede0cd 92%,#a89177 100%);border:2px solid #8a6a50;border-radius:7px 0 0 7px;transform:rotateY(180deg) translateZ(2px);backface-visibility:hidden;box-shadow:inset 5px 0 13px #0002; color:#7a614d;font-size:12px;letter-spacing:.25em}
+.cinema.ready{animation:book-camera 2s ease-in-out both}
+.app.is-cinema:has(.cinema.ready) .intro-inner{transform-origin:0 50%;animation:book-camera 2s ease-in-out both}
+.cinema.ready .cinema-book{animation:physical-open 2s ease-in-out both}
+.cinema.ready .cinema-caption{animation:physical-caption 2s linear both}
+@keyframes physical-open{0%,44%{transform:rotateY(0)}67%{transform:rotateY(-102deg)}82%,100%{transform:rotateY(-180deg)}}
+@keyframes book-camera{0%,44%{transform:translateX(0) scale(1)}74%,82%{transform:translateX(50%) scale(.49)}100%{transform:translateX(0) scale(1)}}
+@keyframes physical-caption{0%,40%{opacity:1}50%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cinema.ready,.app.is-cinema:has(.cinema.ready) .intro-inner{animation:none!important}.cover-reverse{display:none}}
+.cover-reverse{inset:auto;left:10%;top:50%;width:80%;height:auto;aspect-ratio:873/1312;transform:translateY(-50%) rotateY(180deg) translateZ(2px)}
+
+.cinema-book .light-sweep{z-index:2;transform:translate3d(-105%,0,5px)}
+
+.signature-art{display:block;width:min(100%,112px);height:auto;margin:2px auto 0;max-height:42px}
+
+/* Hold the fully decoded, uncropped cover before the independent page turn. */
+.cinema:not(.ready){background:#040000}
+.cinema-caption{inset:calc(env(safe-area-inset-top,0px) + 8px) 12px auto auto;display:block;padding:0;background:none}
+.cinema-caption .step,.cinema-caption p{display:none}
+.cinema-caption button{background:#040000ad;border-radius:20px;padding:4px 14px}
+.cinema.loaded:not(.ready) .light-sweep{animation:foil-glint .9s .15s ease-in-out both}
+.cinema.ready .light-sweep{animation:none;opacity:0}
+.cinema.ready,.app.is-cinema:has(.cinema.ready) .intro-inner,.cinema.ready .cinema-book,.cinema.ready .cinema-caption{animation-duration:1.2s}
+@keyframes physical-open{0%{transform:rotateY(0)}45%{transform:rotateY(-102deg)}75%,100%{transform:rotateY(-180deg)}}
+@keyframes book-camera{0%{transform:translateX(0) scale(1)}65%,75%{transform:translateX(50%) scale(.49)}100%{transform:translateX(0) scale(1)}}
+@keyframes physical-caption{0%{opacity:1}12%,100%{opacity:0}}
+
+/* Printed identity page: calm hierarchy, personal names are not simulated handwriting. */
+.profile-top h2{font-size:18px;line-height:26px;overflow-wrap:anywhere}
+.profile-top>div{min-width:0}
+.signature:not(:has(.signature-art)){font-family:var(--font);font-size:14px;font-style:normal;line-height:22px;overflow-wrap:anywhere;letter-spacing:0}
+.data-row{font-size:15px;line-height:23px}
+.data-row dt{font-size:13px;line-height:20px}
+.data-row dd{overflow-wrap:anywhere;min-width:0}
+.page h1{font-size:20px;line-height:28px}
+
+/* A passport is one physical book: every leaf shares the same outer dimensions. */
+.app:not(.is-cinema):has(>.book-shell){height:100dvh;min-height:100dvh;max-height:100dvh}
+.app:not(.is-cinema):has(>.book-shell)>.header,.app:not(.is-cinema):has(>.book-shell)>.tabs,.app:not(.is-cinema):has(>.book-shell)>.foot,.app:not(.is-cinema):has(>.book-shell)>.demo-label{flex-shrink:0}
+.app:not(.is-cinema)>.book-shell{flex:1 1 0;min-height:0;overflow:hidden}
+.app:not(.is-cinema)>.book-shell>.page{height:100%;min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain}
+.app:not(.is-cinema)>.book-shell>.page>*{flex-shrink:0}
+
+/* Reference-inspired tactile open/close: one stable book object with a draggable hinge. */
+.passport-grip{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:5px;min-height:44px;padding:4px 8px;color:#bdb1a8;font-size:12px;line-height:16px;touch-action:none;user-select:none}
+.grip-bar{width:32px;height:3px;background:#EB521A;border-radius:2px}
+.closed-shell{display:grid;place-items:center;background:#040000;border:0;box-shadow:none;perspective:900px}
+.closed-cover{width:min(88%,340px);padding:0;touch-action:none;transform:rotate(-9deg);transition:transform .36s ease,opacity .36s;will-change:transform;user-select:none}
+.closed-cover img{width:100%;display:block;height:auto;pointer-events:none}
+.closed-shell.dragging .closed-cover{transform:rotate(calc(-9deg + 9deg * var(--drag-progress,0))) scale(calc(1 + .06 * var(--drag-progress,0)));transition:none}
+.book-shell:not(.closed-shell).dragging{transform:perspective(1100px) rotateX(calc(-12deg * var(--drag-progress,0))) scale(calc(1 - .07 * var(--drag-progress,0)));transform-origin:center bottom}
+.book-shell.closing-book{animation:compact-close .36s ease both}
+.book-shell.reopening-book{animation:compact-open .4s ease both}
+@keyframes compact-close{to{transform:perspective(1100px) rotateY(-45deg) scale(.78) rotate(-7deg);opacity:.25}}
+@keyframes compact-open{from{transform:perspective(1100px) rotateY(-40deg) scale(.82) rotate(-7deg);opacity:.5}to{transform:none;opacity:1}}
+.closed-shell+.foot{justify-content:center}
+@media(prefers-reduced-motion:reduce){.closed-cover,.book-shell{transition:none!important;animation:none!important}}
+
+/* Physical turn: a separate leaf rotates about a fixed spine; no crossfade. */
+.app:not(.is-cinema)>.book-shell{perspective:1300px;overflow:hidden}
+.physical-leaf,.hinged-cover{position:absolute;inset:2px;z-index:8;transform-style:preserve-3d;transform-origin:left center;pointer-events:none;will-change:transform}
+.physical-leaf>.leaf-front,.physical-leaf>.leaf-back,.hinged-cover>.cover-face,.hinged-cover>.cover-paper{position:absolute;inset:0;border-radius:13px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.physical-leaf>.leaf-front{height:100%;min-height:0;max-height:100%;width:100%;box-shadow:inset -9px 0 14px #0002}
+.leaf-back,.cover-paper{transform:rotateY(180deg);background:linear-gradient(90deg,#bfa98f 0%,#ead9c5 7%,#F2E4D5 22%,#F2E4D5 94%,#d4bda3 100%);box-shadow:inset 0 0 0 1px #a38d73}
+.physical-leaf.forward{animation:flip-forward .72s cubic-bezier(.3,.05,.25,1) both}
+.physical-leaf.backward{transform-origin:right center;animation:flip-backward .72s cubic-bezier(.3,.05,.25,1) both}
+.cover-face{background:#040000;display:grid;place-items:center}
+.cover-face img{width:100%;height:100%;object-fit:contain}
+.hinged-cover.unfold{animation:flip-forward .92s cubic-bezier(.3,.05,.25,1) both}
+.hinged-cover.shut{animation:flip-forward .92s cubic-bezier(.3,.05,.25,1) reverse both}
+@keyframes flip-forward{0%{transform:rotateY(0deg)}100%{transform:rotateY(-180deg)}}
+@keyframes flip-backward{0%{transform:rotateY(0deg)}100%{transform:rotateY(180deg)}}
+@media(prefers-reduced-motion:reduce){.physical-leaf,.hinged-cover{display:none}}
+/* Ease out to a full two-page spread before settling on the next portrait leaf. */
+.book-shell:has(>.physical-leaf),.book-shell:has(>.hinged-cover){overflow:visible;transform-origin:left center;animation:spread-camera .72s cubic-bezier(.3,.05,.25,1) both}
+.book-shell:has(>.hinged-cover){animation-duration:.92s}
+.book-shell:has(>.physical-leaf.backward){transform-origin:right center;animation-name:spread-camera-back}
+.book-shell:has(>.hinged-cover.shut){animation-direction:reverse}
+@keyframes spread-camera{0%,100%{transform:translateX(0) scale(1)}58%,78%{transform:translateX(50%) scale(.49)}}
+@keyframes spread-camera-back{0%,100%{transform:translateX(0) scale(1)}58%,78%{transform:translateX(-50%) scale(.49)}}
+
+/* Keep the turning leaf visible on the other side of the spine. */
+.app:not(.is-cinema)>.book-shell:has(>.physical-leaf),
+.app:not(.is-cinema)>.book-shell:has(>.hinged-cover){overflow:visible;isolation:auto}
+.physical-leaf,.hinged-cover{z-index:20}
+.book-shell:has(>.hinged-cover.shut){animation-direction:normal}
+
+/* Deliberate first opening and repeat opening, using the verified same physical hinge. */
+.hinged-cover.unfold{animation-duration:1.35s}
+.book-shell:has(>.hinged-cover.unfold){animation-duration:1.35s}
+
+/* Explicit class, no :has or WebKit 3D backface dependency for opening. */
+.app.has-book{height:100dvh;min-height:100dvh;max-height:100dvh}
+.app.has-book>.header,.app.has-book>.tabs,.app.has-book>.foot,.app.has-book>.demo-label{flex-shrink:0}
+.app.has-book>.book-shell{flex:1 1 0;min-height:0;overflow:hidden}
+.app.has-book>.book-shell>.page{height:100%;min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden}
+.app.has-book>.book-shell.turn-active{overflow:visible;perspective:none;transform-origin:left center;animation:spread-camera 1.35s ease-in-out both}
+.app.has-book>.book-shell.turn-shut{animation-duration:.92s;animation-direction:reverse}
+.hinged-cover.planar-hinge{transform-style:flat;transform:none;animation:none!important;overflow:visible}
+.planar-hinge>.cover-face,.planar-hinge>.cover-paper{backface-visibility:visible;-webkit-backface-visibility:visible;transform-origin:left center;will-change:transform;transform:none;overflow:hidden}
+.planar-hinge.unfold>.cover-face{animation:hinge-front 1.35s ease-in-out both}
+.planar-hinge.unfold>.cover-paper{animation:hinge-back 1.35s ease-in-out both}
+.planar-hinge.shut>.cover-face{animation:hinge-front .92s ease-in-out reverse both}
+.planar-hinge.shut>.cover-paper{animation:hinge-back .92s ease-in-out reverse both}
+@keyframes hinge-front{0%{transform:scaleX(1) skewY(0);visibility:visible}48%{transform:scaleX(.015) skewY(-8deg);visibility:visible}49%,100%{transform:scaleX(.015);visibility:hidden}}
+@keyframes hinge-back{0%,48%{visibility:hidden;transform:scaleX(-.015)}49%{visibility:visible;transform:scaleX(-.015) skewY(-8deg)}78%,100%{visibility:visible;transform:scaleX(-1) skewY(0)}}
+@media(prefers-reduced-motion:reduce){.app.has-book>.book-shell.turn-active{animation:none!important}}
+
+/* University-inspired engraved course seal, a stamp rather than an interface icon. */
+.stamp-area{grid-template-columns:1fr 146px;min-height:150px;gap:10px}
+.stamp.seal{width:146px;height:146px;border:0;outline:none;position:relative;display:block;transform:rotate(-8deg);margin:0;isolation:isolate}
+.seal img{width:100%;height:100%;display:block}
+.seal-date{position:absolute;bottom:21%;width:100%;left:0;text-align:center;font:600 8.5px/1 Georgia,serif;letter-spacing:.06em;color:#944125}
+.stamp.seal.seal-preview{width:214px;height:214px;margin:22px auto 26px}
+.seal-preview .seal-date{font-size:12px}
+.stamp-area .blank-stamp{width:132px;height:132px;justify-self:center}
+@media(max-width:360px){.stamp-area{grid-template-columns:1fr 124px}.stamp.seal{width:124px;height:124px}.seal-date{font-size:7px}}
+
+/* Exact same 725:1092 physical format for the leather and every printed leaf. */
+.app.has-book{height:auto!important;min-height:100vh;min-height:100dvh;max-height:none!important;justify-content:flex-start}
+.app.has-book>.book-shell{flex:0 0 auto!important;align-self:center;width:min(100%,calc((100vh - 190px)*.664));width:min(100%,calc((100dvh - 190px)*.664));aspect-ratio:725/1092;min-height:0!important;height:auto!important;max-height:none;border-radius:14px;padding:2px;transform-origin:left center}
+.app.has-book>.book-shell>.page{height:100%;min-height:0!important;max-height:100%;padding:20px;overflow-y:auto}
+.app.has-book>.book-shell.closed-shell{padding:2px;margin-top:62px;display:flex;align-items:stretch;background:transparent;box-shadow:none}
+.closed-shell .closed-cover{width:100%;height:100%;min-height:0;transform:none;padding:0;border-radius:12px;overflow:hidden;display:block}
+.closed-shell .closed-cover img{width:100%;height:100%;object-fit:fill;display:block}
+.closed-shell.dragging .closed-cover{transform:none}
+.app.has-book>.foot{margin-top:8px}
+.app.has-book>.book-shell.driver-active{overflow:visible!important;perspective:none!important;animation:none!important}
+.book-turn-driver{position:absolute;inset:2px;z-index:30;pointer-events:none;overflow:visible;isolation:auto}
+.turn-front,.turn-back{position:absolute;inset:0;transform-origin:left center;overflow:hidden;border-radius:12px;will-change:transform;transform:matrix(1,0,0,1,0,0)}
+.turn-front{background:#090808}
+.turn-front img{width:100%;height:100%;display:block;object-fit:fill}
+.turn-back{visibility:hidden;background:linear-gradient(90deg,#b39a7d 0%,#e3d0b8 7%,#F2E4D5 22%,#F2E4D5 94%,#bda58c 100%);box-shadow:inset 0 0 0 1px #a38d73}
+.turn-glint{pointer-events:none;position:absolute;inset:-15%;background:linear-gradient(110deg,transparent 37%,#ffe8b42b 46%,#ffe8b459 51%,transparent 61%);mix-blend-mode:screen;opacity:0}
+
+/* Continuous, unframed navigation on the brand-black canvas. */
+.app.has-book{background:#040000}
+.app.has-book>.header,.app.has-book>.tabs,.app.has-book>.foot{background:transparent;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.app.has-book>.header{position:relative;z-index:3;padding:0 4px}
+.app.has-book>.header .kicker{color:#F2E4D5;border-left:0}
+.app.has-book>.tabs{padding:0 4px}
+.app.has-book>.tabs button{color:#cbbdb1}
+.app.has-book>.tabs button[aria-selected=true]{color:#F2E4D5}
+.app.has-book>.foot{align-self:center;width:min(100%,calc((100dvh - 190px)*.664));padding:3px 4px}
+.app.has-book>.foot .passport-grip{color:#D4C7BA}
+.app.has-book>.foot .nav-icons button{background:transparent;border:0;box-shadow:none;border-radius:0}
+.app.has-book>.foot .nav-icons button:active{color:#EB521A}
+
+/* A lived-in stamp album: sparse, editorial, irregular placement like a real passport. */
+.collection-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.collection-heading .paper-note{font-size:10px;letter-spacing:.1em}
+.collection-count{display:flex;align-items:baseline;gap:8px;margin:3px 0 0;color:#241a14}
+.collection-count .num{font-size:32px;line-height:1}
+.collection-count>span:last-child{font-size:13px}
+.collection-hint{font-size:11px;color:#8b6f5c;white-space:nowrap}
+.stamp-album{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5px 16px;padding:14px 0 8px;min-height:300px}
+.album-stamp{display:flex;position:relative;flex-direction:column;align-items:center;justify-content:center;padding:0;min-width:0;color:#9c4428;min-height:92px;touch-action:manipulation;transition:transform .18s ease;text-align:center}
+.album-stamp .collection-art{display:block;width:100%;height:104px;object-fit:contain}
+.album-stamp .stamp-date{font-family:Georgia,serif;font-size:10px;font-weight:bold;letter-spacing:.08em;line-height:1.2;margin-top:2px}
+.album-stamp:nth-child(1){transform:rotate(-8deg) translateY(-2px)}.album-stamp:nth-child(2){transform:rotate(5deg) translateY(10px) scale(.94)}
+.album-stamp:nth-child(3){transform:rotate(4deg) translateX(4px) scale(.96)}.album-stamp:nth-child(4){transform:rotate(-6deg) translateY(7px)}
+.album-stamp:nth-child(5){transform:rotate(-4deg) translateX(-2px) scale(.92)}.album-stamp:nth-child(6){transform:rotate(7deg) translateY(4px) scale(.96)}
+.album-stamp:active{transform:scale(.92)}
+.collection-footnote{margin:4px 0 10px;text-align:center;color:#8b7567;font-size:10.5px}
+.empty-stamp-album{min-height:230px;display:grid;place-items:center;text-align:center;color:#78665a;font-size:14px;padding:26px}
+.stamp-detail-art{max-width:245px;margin:16px auto}
+.stamp-detail-art .collection-art{width:100%;height:auto;display:block}
+.stamp-detail-name{text-align:center;font-weight:600;letter-spacing:.03em}
+.stamp-detail-name small{font-weight:400;color:#786459}
+@media(max-width:360px){.stamp-album{gap:4px 10px}.album-stamp .collection-art{height:90px}}
+.journey-page .page-head{margin-bottom:12px}
+.journey-page .stamp-album{padding:9px 0 5px;gap:3px 14px}
+.journey-page .album-stamp .collection-art{height:100px}
+.journey-page .collection-footnote{margin:4px 0}
+.journey-page .page-bottom{padding-top:8px}
+@media(max-width:360px){.journey-page .album-stamp .collection-art{height:88px}}
+
+/* Passport visa page: authentic, individually placed original course impressions. */
+.journey-page .sample-album{position:relative;display:block;min-height:0;height:346px;padding:0;margin:2px 0 0;background:repeating-linear-gradient(0deg,transparent 0 42px,#9d715407 42px 43px);isolation:isolate}
+.sample-album .album-stamp{position:absolute;display:flex;flex-direction:column;min-height:0;padding:0;justify-content:flex-start;transform-origin:50% 50%;mix-blend-mode:multiply;filter:saturate(.82)}
+.journey-page .sample-album .collection-art{height:auto;width:100%;aspect-ratio:1.18;object-fit:contain}
+.sample-album .stamp-date{margin-top:0;font-size:10px;letter-spacing:.075em;line-height:1.2}
+.sample-album .album-stamp:nth-child(1){left:1%;top:1%;width:44%;transform:rotate(-12deg)}
+.sample-album .album-stamp:nth-child(2){left:53%;top:7%;width:42%;transform:rotate(9deg);filter:sepia(.22) saturate(.7)}
+.sample-album .album-stamp:nth-child(3){left:6%;top:34%;width:40%;transform:rotate(6deg)}
+.sample-album .album-stamp:nth-child(4){left:54%;top:40%;width:45%;transform:rotate(-9deg);filter:saturate(.66)}
+.sample-album .album-stamp:nth-child(5){left:2%;top:68%;width:43%;transform:rotate(-5deg)}
+.sample-album .album-stamp:nth-child(6){left:53%;top:71%;width:43%;transform:rotate(12deg);animation:ink-landing .36s ease-out both}
+@keyframes ink-landing{from{opacity:.2;transform:rotate(12deg) scale(1.12)}to{opacity:1;transform:rotate(12deg) scale(1)}}
+.sample-album .album-stamp:active{scale:.96}
+.journey-page .collection-hint{white-space:normal;text-align:right;max-width:108px;line-height:1.4}
+@media(max-width:390px){.journey-page .sample-album{height:300px}.sample-album .stamp-date{font-size:9px}}
+
+/* Ten original visa impressions, each a different country. */
+.journey-page .world-album{position:relative;display:block;height:350px;min-height:0;padding:0;margin:4px 0 0;isolation:isolate;background:repeating-linear-gradient(0deg,transparent 0 42px,#9d715407 42px 43px)}
+.world-album .album-stamp{position:absolute;display:flex;flex-direction:column;min-height:0;padding:0;justify-content:flex-start;mix-blend-mode:multiply;transform-origin:center}
+.journey-page .world-album .collection-art{width:100%;height:auto;aspect-ratio:1.2;object-fit:contain;display:block}
+.world-album .stamp-date{font-size:9px;margin:0;line-height:1.2;white-space:nowrap}
+.world-album .unvisited .collection-art,.stamp-detail-art.unvisited .collection-art{opacity:.20;filter:grayscale(.6)}
+.world-album .unvisited .stamp-date{color:#816e60;font-family:inherit;font-size:9px;font-weight:400;letter-spacing:.06em}
+.world-album .album-stamp:nth-child(1){left:1%;top:1%;width:30%;transform:rotate(-11deg)}
+.world-album .album-stamp:nth-child(2){left:35%;top:3%;width:30%;transform:rotate(6deg)}
+.world-album .album-stamp:nth-child(3){left:69%;top:0%;width:28%;transform:rotate(-7deg)}
+.world-album .album-stamp:nth-child(4){left:12%;top:25%;width:32%;transform:rotate(8deg)}
+.world-album .album-stamp:nth-child(5){left:60%;top:27%;width:31%;transform:rotate(-10deg)}
+.world-album .album-stamp:nth-child(6){left:1%;top:51%;width:30%;transform:rotate(-5deg)}
+.world-album .album-stamp:nth-child(7){left:36%;top:51%;width:29%;transform:rotate(9deg)}
+.world-album .album-stamp:nth-child(8){left:69%;top:50%;width:30%;transform:rotate(-7deg)}
+.world-album .album-stamp:nth-child(9){left:13%;top:76%;width:30%;transform:rotate(7deg)}
+.world-album .album-stamp:nth-child(10){left:58%;top:76%;width:31%;transform:rotate(-8deg)}
+@media(max-width:390px){.journey-page .world-album{height:310px}.world-album .stamp-date,.world-album .unvisited .stamp-date{font-size:8px}}
+/* Smaller ink impressions leave clear reading space between rows. */
+.journey-page .world-album .collection-art{width:100%;height:63px;aspect-ratio:auto;object-fit:contain}
+.world-album .album-stamp{min-height:75px}
+.world-album .stamp-date{margin-top:3px}
+.world-album .album-stamp:nth-child(4){top:27%;left:13%}
+.world-album .album-stamp:nth-child(5){top:28%;left:59%}
+.world-album .album-stamp:nth-child(6){top:51%}
+.world-album .album-stamp:nth-child(8){top:52%}
+.world-album .album-stamp:nth-child(9),.world-album .album-stamp:nth-child(10){top:76%}
+.journey-page .world-album{background:none}
+@media(max-width:390px){.journey-page .world-album .collection-art{height:53px}.world-album .album-stamp{min-height:65px}}
+/* Warm modern printed stock, consistently across every passport leaf. */
+.app.has-book>.book-shell:not(.closed-shell){background:#ca9d72;box-shadow:0 11px 29px #0006}
+.app.has-book>.book-shell>.page{background-color:#F2E4D5;background-image:radial-gradient(ellipse at 45% 5%,#fff5e738,transparent 70%),radial-gradient(#8a60390b .5px,transparent .7px);background-size:100% 100%,4px 4px;box-shadow:inset 0 0 0 1px #e6d3be}
+.app.has-book>.book-shell>.page .page-no{color:#a34e30}
+.app.has-book>.book-shell>.page .paper-note{color:#81634e}
+/* Editorial passport refinement: a stable type hierarchy and warm print rhythm. */
+.app.has-book>.book-shell>.page{padding:22px;--line:#a78c742e}
+.page-head{align-items:center;gap:8px;margin-bottom:22px}
+.page h1{font-size:20px;line-height:1.35;font-weight:600;letter-spacing:0}
+.page-no{font-size:14px;white-space:nowrap;line-height:1}
+.page .row{gap:12px;min-height:56px;padding:12px 0;border-bottom:1px solid var(--line)}
+.page .row .text{line-height:1.4}
+.page .row small{font-size:13px;line-height:1.45;color:#76604f}
+.page .block{border-top-color:var(--line)}
+.page .section-title,.page .paper-note{letter-spacing:.045em}
+.app.has-book>.tabs{gap:15px;margin:6px 4px 12px;scroll-padding-inline:18px}
+.app.has-book>.tabs button{font-size:13px;flex-shrink:0;white-space:nowrap}
+.app.has-book>.tabs button[aria-selected=true]{font-weight:600}
+.app.has-book>.foot{padding:0 4px;margin-top:4px}
+.app.has-book>.foot .passport-grip{min-width:76px}
+.page .primary{min-height:48px;letter-spacing:.015em}
+.world-album .album-stamp:focus-visible{outline:2px solid #EB521A;outline-offset:2px}
+.world-album .unvisited .stamp-date{color:#76604f}
+.journey-page .collection-footnote{color:#78624e;line-height:1.35}
+@media(max-width:390px){.app.has-book>.book-shell>.page{padding:18px}.page h1{font-size:19px}}
+/* Original brand mark rendered as a delicate metallic foil layer on both cover states. */
+.closed-shell .closed-cover,.turn-front{position:relative}
+.turn-front{position:absolute}
+.cover-brand-foil{position:absolute;top:6.7%;left:12.3%;width:27%;aspect-ratio:489/184;background:linear-gradient(115deg,#a67a40 0%,#d9b67b 43%,#f4d7a4 52%,#9c713b 92%);-webkit-mask:url(assets/wegolf-dark.png) center/contain no-repeat;mask:url(assets/wegolf-dark.png) center/contain no-repeat;pointer-events:none;opacity:.96;filter:drop-shadow(0 1px 1px #000)}
+.cover-brand-slogan{position:absolute;left:13.5%;top:42%;right:10%;color:#cfb17e;display:flex;flex-direction:column;gap:9px;text-align:left;line-height:1.5;text-shadow:0 1px 1px #000;pointer-events:none}
+.cover-brand-slogan b{font-size:10px;letter-spacing:.19em;font-weight:500}
+.cover-brand-slogan>span{font-size:11.5px;letter-spacing:.045em;font-weight:400}
+/* A quiet printed line of meaning on every chapter, not a notification card. */
+.page-head{margin-bottom:6px}
+.chapter-note{font-size:13px;line-height:1.5;font-weight:400;color:#765440;margin:0 0 18px;letter-spacing:.025em}
+.journey-page .page-head{margin-bottom:5px}
+.journey-page .chapter-note{margin-bottom:8px}
+.journey-page .world-album{height:337px}
+@media(max-width:390px){.journey-page .world-album{height:295px}.chapter-note{font-size:12px}}
+/* Keep the whole book stationary: only the flexible leaf moves on its spine. */
+.book-shell:has(>.physical-leaf),.book-shell:has(>.physical-leaf.backward){animation:none!important;transform:none!important;overflow:visible}
+.physical-leaf.forward,.physical-leaf.backward{animation-duration:1.05s;animation-timing-function:cubic-bezier(.42,.02,.2,1)}
+@keyframes flip-forward{
+ 0%{transform:rotateY(0deg);opacity:1}
+ 44%{transform:rotateY(-78deg) rotateZ(-.8deg);opacity:1}
+ 83%{transform:rotateY(-151deg) rotateZ(-.4deg);opacity:.95}
+ 100%{transform:rotateY(-179deg);opacity:0}
+}
+@keyframes flip-backward{
+ 0%{transform:rotateY(0deg);opacity:1}
+ 44%{transform:rotateY(78deg) rotateZ(.8deg);opacity:1}
+ 83%{transform:rotateY(151deg) rotateZ(.4deg);opacity:.95}
+ 100%{transform:rotateY(179deg);opacity:0}
+}
+.physical-leaf>.leaf-front{box-shadow:inset -14px 1px 23px #49352120,3px 1px 10px #0002}
+.physical-leaf>.leaf-back{background:linear-gradient(90deg,#a68a6f 0%,#e0cbb2 8%,#F2E4D5 28%,#f6ebdc 80%,#d5baa0);box-shadow:inset 0 0 0 1px #c09e7e}
+/* Clean leather beneath the genuine brand cutout, removing the old embossed ghost. */
+.cover-logo-cleanback{position:absolute;top:4.6%;left:9.5%;width:34%;height:12%;background:url(assets/cover-fitted.jpg) 69% 6.8%/294.118% 833.333% no-repeat;filter:brightness(1.04);-webkit-mask-image:radial-gradient(ellipse at center,#000 56%,#000f 70%,transparent 100%);mask-image:radial-gradient(ellipse at center,#000 56%,#000f 70%,transparent 100%);pointer-events:none}
+.cover-brand-foil{top:6.8%;left:12.5%;width:27%;background:linear-gradient(115deg,#b88e54,#edca91 53%,#ad7d42);filter:none;opacity:1}
+.physical-leaf.forward,.physical-leaf.backward{animation-duration:1.35s;animation-timing-function:cubic-bezier(.37,.02,.22,1)}
+/* Smaller, quieter marks; unchanged master proportions. */
+.app.has-book>.header .logo{width:84px}
+.cover-brand-foil{width:23%;left:12.6%;top:7.1%}
+@media(max-width:359px){.app.has-book>.header .logo{width:76px}}
+.academy-heading{padding:0 0 9px;border-bottom:1px solid var(--line)}
+.academy-heading h2{font-weight:600;font-size:16px;line-height:1.4;margin:2px 0 0}
+.journey-page .journey-actions{display:flex;align-items:center;gap:10px}
+.journey-actions .primary{flex:1;min-width:0}
+.tour-link{display:flex;align-items:center;justify-content:center;gap:5px;min-width:65px;min-height:48px;color:#754a31;font-size:13px;font-weight:600;padding:0 4px}
+.tour-link .icon{width:17px;height:17px}
+/* Larger readable print and inline, unboxed second-level pages. */
+.page .row strong{font-size:17px;line-height:1.35}
+.page .row small{font-size:14px}
+.chapter-note{font-size:14px;line-height:1.5}
+.page .data-row dt,.page .data-row dd{font-size:15px}
+.page .passport-detail{border-bottom:1px solid var(--line)}
+.page .passport-detail>.row{border-bottom:0}
+.passport-detail>summary{list-style:none;cursor:pointer}
+.passport-detail>summary::-webkit-details-marker{display:none}
+.passport-detail[open]>summary .chev{transform:rotate(90deg)}
+.passport-detail .detail-content{padding:0 0 12px 30px;color:#5e4434;display:grid;gap:8px}
+.detail-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:15px;line-height:1.4;padding:5px 0}
+.detail-line>span{font-weight:500;color:#2b211a}
+.detail-line small{font-size:13px;color:#78604d;flex:1 0 100%}
+.detail-action,.detail-link{min-height:44px;color:#a54425;text-decoration:underline;font-size:14px;padding:8px 0;display:inline-flex;align-items:center}
+.detail-content .data-row{padding:8px 0}
+dialog .passport-detail{border-bottom:1px solid #a78c742e}
+dialog .detail-content{padding:0 10px 12px 30px}
+dialog .row strong{font-size:17px}dialog .row small{font-size:14px}
+@media(max-width:390px){.page .row strong{font-size:16px}.page .row small{font-size:13px}.chapter-note{font-size:13px}.page .data-row dt,.page .data-row dd{font-size:14px}}
+/* Identity data fits the first leaf; extra fields unfold only on request. */
+.identity-page .profile-top{grid-template-columns:120px 1fr;gap:22px;margin-bottom:15px;align-items:start}
+.identity-page .portrait-paper,.identity-page .avatar-placeholder{width:120px;height:120px}
+.identity-page .signature{margin:3px 0 0;line-height:1.1}
+.identity-page .signature-art{max-width:104px;max-height:32px}
+.identity-page>.data-list>.data-row{min-height:33px;padding:5px 0}
+.identity-page .profile-top h2{margin:9px 0 2px}
+.identity-page .page-bottom{padding-top:8px}
+.identity-page>.passport-detail>.row{min-height:44px;padding-block:7px}
+@media(max-width:390px){.identity-page .profile-top{grid-template-columns:106px 1fr;gap:16px;margin-bottom:10px}.identity-page .portrait-paper,.identity-page .avatar-placeholder{width:106px;height:106px}.identity-page>.data-list>.data-row{min-height:30px;padding:4px 0}.identity-page .signature-art{max-height:27px}}
+/* Understated champagne–graphite foil: low saturation and almost no specular shine. */
+.cover-brand-foil{background:linear-gradient(120deg,#898278 0%,#b1a99a 48%,#a39b8f 72%,#8e877c 100%);filter:none;opacity:1}
+/* A quiet debossed foil, with the actual cover grain visible inside the brand mark. */
+.cover-brand-foil{background-color:#777164;background-image:linear-gradient(115deg,rgba(139,129,113,.76),rgba(162,152,136,.76) 48%,rgba(117,108,94,.76)),url(assets/cover-fitted.jpg);background-size:100% 100%,435% 1800%;background-position:center,70% 7%;background-repeat:no-repeat;opacity:.9;filter:drop-shadow(0 .45px .3px #111);mix-blend-mode:normal}
+.cover-logo-cleanback{filter:brightness(1.015)}
