@@ -1,0 +1,22 @@
+{
+  "name": "wego-engineering-verification",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@apidevtools/swagger-parser": "12.1.0",
+    "@electric-sql/pglite": "0.3.16",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "xstate": "5.33.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@fission-ai/openspec": "2.4.2",
+    "promptfoo": "0.128.0"
+  },
+  "scripts": {
+    "verify": "bash verify-all.sh",
+    "mcp:test": "node mcp-test.mjs",
+    "serve": "WEGO_DEMO_ONLY=1 WEGO_PYTHON=.venv/bin/python node local-api.mjs --serve"
+  }
+}

@@ -1,0 +1,23 @@
+PASS frozen mapping 22 items, 100 weights; baseline workbook replay
+PASS aligned response changes score to 91.1
+PASS unknown core item cannot rank at 92 percent coverage
+PASS unverified supply cannot rank
+PASS hard conflict cannot be averaged away
+PASS denied authorization never reads profile
+PASS new revision cannot use old consent evidence
+PASS real data disallowed in experiment
+PASS zero coefficient is valid data, not unknown
+PASS shared wish priority separate from score
+PASS four consistent synthetic profiles -> six comparisons
+PASS one conflict blocks all of four-person group
+PASS one unapproved pair leaves group pending
+PASS duplicate pair is not six-pair coverage
+PASS no actual verified inventory cannot enter group ranking
+PASS personal question does not invent a personal assessment
+PASS natural dialogue research entry no questionnaire gate or matching intent
+PASS internal evidence can separately reveal the research score
+PASS hard conflict rendered conversationally, no booking
+PASS four-person case and minority conflict
+PASS real HTTP local endpoint returns same score; browser code and server share model
+PASS endpoint rejects unapproved actor and arbitrary raw input
+TOTAL 22

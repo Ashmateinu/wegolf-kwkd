@@ -1,0 +1,8 @@
+:root{--num:"WG Num","Barlow Condensed","WG Sans",sans-serif}
+.brand-number{display:inline-block;font-family:var(--num);font-weight:600;font-style:normal;transform:skewX(-9.73deg);transform-origin:center;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:inherit;font-size:inherit;color:inherit;letter-spacing:normal}
+.gameNumber>.brand-number,.numeral>.brand-number{padding-inline:.06em}
+#secs4{min-width:1.22em;text-align:center}
+input[type="time"]{font-family:var(--num);font-weight:600;font-style:normal;font-variant-numeric:tabular-nums}
+input[type="time"]::-webkit-datetime-edit{transform:skewX(-9.73deg);transform-origin:center}
+input[type="time"]::-webkit-date-and-time-value{transform:skewX(-9.73deg);transform-origin:center}
+

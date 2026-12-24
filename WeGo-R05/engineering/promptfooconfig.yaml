@@ -1,0 +1,31 @@
+description: WeGo R03 local rule parser baseline (no model calls)
+prompts:
+  - "{{request}}"
+providers:
+  - file://intent-provider.cjs
+tests:
+  - vars:
+      request: "周三晚上7点南山模拟器，预算200元以内，必须支持左手"
+    assert:
+      - type: javascript
+        value: "(()=>{const p=JSON.parse(output).patch; return p.area==='南山' && p.limit===200 && p.left===true && p.time==='19:00';})()"
+  - vars:
+      request: "如果有人退出怎么办？"
+    assert:
+      - type: javascript
+        value: "(()=>{const p=JSON.parse(output); return p.intent==='refund' && Object.keys(p.patch).length===0;})()"
+  - vars:
+      request: "我不想被指点，预算不超过300元"
+    assert:
+      - type: javascript
+        value: "(()=>{const p=JSON.parse(output).patch; return p.limit===300 && p.must.includes('vibe');})()"
+  - vars:
+      request: "明晚大概7点左右"
+    assert:
+      - type: javascript
+        value: "(()=>{const p=JSON.parse(output); return !p.patch.time && !!p.unknown;})()"
+  - vars:
+      request: "南山还是福田"
+    assert:
+      - type: javascript
+        value: "(()=>{const p=JSON.parse(output); return !p.patch.area && !!p.unknown;})()"

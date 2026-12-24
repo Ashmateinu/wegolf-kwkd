@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WeGo R02｜授权与记忆验证</title>
+<style>body{margin:0;background:#121212;color:#f4f4f4;font:16px/1.6 system-ui,sans-serif}main{max-width:600px;margin:auto;padding:22px}a{color:#eb521a}small{color:#bcbcbc;display:block}section{border-top:1px solid #454545;padding:18px 0}h1{font-size:28px;letter-spacing:-1px}h2{font-size:18px}button,input,textarea,select{font:inherit;border-radius:10px;box-sizing:border-box}button{padding:9px 12px;background:#282828;color:#fff;border:1px solid #555;margin:4px 3px 4px 0;cursor:pointer}button.primary{background:#EB521A;color:#111;border:none;font-weight:700}button:disabled{opacity:.45;cursor:default}textarea,input,select{background:#202020;color:#fff;border:1px solid #575757;padding:9px;width:100%}textarea{min-height:76px}label{display:block;margin:8px 0}.scope>div{display:flex;align-items:center;justify-content:space-between;gap:14px}.scope button{min-width:108px}pre{white-space:pre-wrap;word-break:break-word;font:12px/1.5 monospace;color:#ccc}.status{background:#212121;border-left:3px solid #EB521A;padding:10px;margin:10px 0}</style>
+<main><a href="../index.html">← 返回约球原型</a><h1>隐私与记忆</h1><small>WeGo R02 · 研发验证 · 全部为合成演示。不是生产账号、真实匹配或付款。</small><p class="status" id="env"></p><section><h2>01 / 选择演示身份</h2><select id="actor"><option value="u1">球友 A</option><option value="u2">球友 B</option><option value="u3">球友 C</option><option value="u4">球友 D</option></select><small>切换身份可核验双方权限。真实身份认证未实现。</small></section>
+<section><h2>02 / 哪些事情可以交给 WeGo</h2><div class="scope" id="scopes"></div><small>各项独立默认关闭。关闭匹配不会修改原有报价、付款或其他已确认球局。</small><button class="primary" id="delegate" data-live>创建演示委托</button><button id="cancel" data-live>撤回委托</button><button id="invite" data-live>生成给球友 B 的邀请预览</button><label>查看邀请 ID（双方各自测试）<input id="inv" placeholder="没有真实通知"></label><button id="view" data-live>查看双方允许的共同点</button><button id="feedback" data-live>记录有帮助的合成反馈</button><button id="summary" data-live>主理人查看模拟汇总</button></section>
+<section><h2>03 / 只保存在这台设备</h2><label>未提交约球草稿<textarea id="draft" maxlength="600" placeholder="周末深圳（模拟）"></textarea></label><label>私有笔记<textarea id="note" maxlength="600" placeholder="仅模拟，不输入私人资料"></textarea></label><button id="save">仅本机保存</button><button id="restore">恢复草稿</button><button id="clear">清除本机演示记忆</button><small>主动保存才持久化，7天到期。不会自动提交。普通浏览器本地存储不是生产级加密存储。</small></section>
+<section><h2>04 / 对话中的模型选择</h2><p><b>DeepSeek V4.1 Flash</b> <small>候选生产模型；当前默认未接通。不是匹配算法、场馆或收费来源。</small></p><label>本次演示输入<textarea id="input" maxlength="600">周三晚上7点南山模拟器，预算200元以内，必须支持左手</textarea></label><button id="rule" data-live>用本地规则</button><button id="model" data-live>仅授权本次模型整理</button><small>历史、档案、笔记、支付不包含在模型请求中；所有建议待本人核对。</small></section>
+<section><h2>验证结果</h2><p id="verified"></p><small>OpenFGA CLI：6组26项通过。Presidio：8项中文合成检测通过；本地HTTP防外发纵切：2项通过。模型供应商为模拟响应。</small><pre id="output">等待操作</pre></section></main>
+<script src="agent-policy-results.js"></script><script type="module">
+import{deviceMemory}from './device-memory-r02.js';
+const $=id=>document.getElementById(id),live=['127.0.0.1','localhost'].includes(location.hostname);let actor=$('actor').value,req={},versions={},inv='';
+$('env').textContent=live?'本地研发接口已选择（合成数据），模型默认不联网。':'静态私人预览：设备草稿可体验；授权/匹配真实工程接口须启动本地服务。';
+$('verified').textContent=(window.WegoPrivacyChecks||[]).length+' 项策略/本机/规则实测通过（离线证据；不是生产验收）。';
+if(!live)document.querySelectorAll('[data-live]').forEach(b=>b.disabled=true);
+function log(v){$('output').textContent=typeof v==='string'?v:JSON.stringify(v,null,2)}
+async function post(v,who=actor,path='privacy'){const r=await fetch('/demo/'+path,{method:'POST',headers:{'Content-Type':'application/json','x-demo-actor':who},body:JSON.stringify(v)});const x=await r.json().catch(()=>null);if(!x){$('env').textContent='静态预览：设备草稿可体验；本地研发 API 尚未连接。';document.querySelectorAll('[data-live]').forEach(b=>b.disabled=true);throw Error('当前没有本地研发 API；设备草稿仍可体验。')}if(!r.ok)throw Error(x.error||'操作被拒绝');return x.result}
+const labels={matching:'允许匹配委托',receive_invites:'允许接收邀请',show_common:'展示双方共同点',research:'参与研究复盘'};
+async function refresh(){if(!live)return;const a=actor,scope=await post({action:'settings'},a);if(a!==actor)return;versions=scope;$('scopes').replaceChildren();for(const [p,label]of Object.entries(labels)){const row=document.createElement('div'),text=document.createElement('span'),b=document.createElement('button');text.textContent=label;b.textContent=scope[p].enabled?'已允许 · 撤回':'未允许 · 开启';b.onclick=()=>safe(async()=>{const who=actor;if(who!==a)return;await post({action:'set',purpose:p,enabled:!scope[p].enabled,expectedRevision:scope[p].revision},a);await refresh();log('已更新独立授权。')});row.append(text,b);$('scopes').append(row)}}
+function safe(fn){return Promise.resolve().then(fn).catch(e=>log(e.message))}
+function mem(){return deviceMemory(localStorage,actor)}
+function restore(){let m=mem().get();$('draft').value=m?.draft||'';$('note').value=m?.note||'';log(m?'本机草稿恢复，请核对后再决定是否提交。':'无本机记忆。')}
+$('actor').onchange=()=>safe(async()=>{actor=$('actor').value;restore();await refresh()});
+$('save').onclick=()=>safe(()=>{mem().save({draft:$('draft').value,note:$('note').value});log('仅在本机保存。')});
+$('restore').onclick=()=>safe(restore);$('clear').onclick=()=>safe(()=>{mem().clear();restore()});
+$('delegate').onclick=()=>safe(async()=>{let x=await post({action:'delegate'});req[actor]=x.id;log(x)});
+$('cancel').onclick=()=>safe(async()=>log(await post({action:'cancel',id:req[actor]})));
+$('invite').onclick=()=>safe(async()=>{let x=await post({action:'invite_preview',requestId:req[actor],receiver:'u2'});inv=x.id;$('inv').value=inv;log(x)});
+$('view').onclick=()=>safe(async()=>log(await post({action:'view_invite',id:$('inv').value})));
+$('feedback').onclick=()=>safe(async()=>log(await post({action:'feedback',helpful:true})));
+$('summary').onclick=()=>safe(async()=>log(await post({action:'feedback_summary'},'demo-host')));
+$('rule').onclick=()=>safe(async()=>log(await post({input:$('input').value,once:false},actor,'interpret')));
+$('model').onclick=()=>safe(async()=>log(await post({input:$('input').value,once:true},actor,'interpret')));
+safe(refresh);
+</script></html>

@@ -1,0 +1,9 @@
+PASS synthetic PII case 1 expected_block=False
+PASS synthetic PII case 2 expected_block=False
+PASS synthetic PII case 3 expected_block=True
+PASS synthetic PII case 4 expected_block=True
+PASS synthetic PII case 5 expected_block=True
+PASS synthetic PII case 6 expected_block=True
+PASS synthetic PII case 7 expected_block=True
+PASS synthetic PII case 8 expected_block=True
+8/8 Presidio cases passed

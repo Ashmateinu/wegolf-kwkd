@@ -1,0 +1,1 @@
+window.WegoCommons=[{"name":"授权范围、本人身份筛选；GBTI默认不进入匹配","pass":true},{"name":"撤回授权后偏好不再被读取","pass":true},{"name":"未审核知识不能公开","pass":true},{"name":"新版本待审核时旧公开版本不继续提供（保守策略）","pass":true},{"name":"失效供给不可调用","pass":true},{"name":"到场盖章和双方同场独立","pass":true},{"name":"双方各自确认后关系才成立","pass":true},{"name":"未核实到场不可发章","pass":true},{"name":"贡献采纳与公开授权分离，可撤回","pass":true}];

@@ -1,0 +1,139 @@
+PASS expired exit: withdraw, denied, appeal, accepted, arrived refund
+PASS full group without venue receipt, free exit and timeout
+PASS qualified arrival+stamp+both confirmed preserved, seeded Passport counts isolated
+PASS private prototype does not call AI
+PASS asset and shortcut hint
+PASS incomplete request asks once and exposes a clearly unbookable candidate
+PASS quick pick sends only the clicked option without changing a hard budget
+PASS soft chip reranks with readiness and confirmed data unchanged
+PASS hard style cannot be silently removed, missing left-hand compatibility cannot book
+PASS R02 card after time selection is still a preview with no order action
+PASS R02 real candidate hierarchy separates locked constraints from preferences and disclosure
+PASS the blind box uses the former home verification slot; verification remains in profile
+PASS R03 single assent and mismatched availability cannot generate a booking
+PASS R03 mutual allows only shared slots and creates one explicit two-person draft
+PASS R03 cannot widen shared choices or replace the specific companion
+PASS R03 four people without venue cannot depart, receipt and bilateral co-play gates Passport
+PASS opening date preview leaves original notice valid until explicit pause
+PASS reschedule is gated after preview and does not duplicate payment or confirm venue
+PASS denied reschedule comparison continues to invalidate old notice
+PASS replacement labels dropped player and candidate, but only accepts own agreement
+PASS fixed companion can only be re-invited through reschedule, not replaced
+PASS fee-induced change shows original invalidated and original budget only
+PASS drop then browse reschedule keeps the same order and hard conditions, with no new pause or billing
+PASS collapsed detail after primary CTA; top part excludes unchanged venue, roster and charges
+PASS drop and preview re-check recorded visibility, never cached unmasked names
+✓ spec/booking
+Totals: 1 passed, 0 failed (1 items)
+PASS 4/4 已确认已付款但无场馆回执不可出发
+PASS 有效回执后才可出发
+PASS 改期失效且原款未自动按新版本核实
+PASS 回执不能跳过逐人确认
+PASS 回执到期失效
+PASS 未到场不盖章
+PASS 到场与双向同场分开
+PASS 退款后不能复活成局
+PASS OpenAPI 3.1
+PASS 同一时段同一人不能占两个球局
+PASS 同一席位不能重复占用
+PASS 同一付款不能重复退款
+PASS 同一活动章不能重复发放
+PASS 缺到场记录不能发章
+PASS 未核实到场不能发章
+PASS 8人两档完整分组 [{'slot': 'A', 'players': ['U5', 'U6', 'U7', 'U8']}, {'slot': 'B', 'players': ['U1', 'U2', 'U3', 'U4']}]
+PASS 预算超出不强配 []
+PASS 左手设备不符不强配 []
+PASS 场馆未核实不出售 []
+PASS 明确互斥不强配 []
+PASS 模拟器整房费按分分摊，尾差不丢失
+PASS 未核实必付费用不可报价
+PASS 未经本人确认不能支付
+PASS 不同用户之间不能替付或替确认
+PASS 场馆直付不可被模拟平台收款
+PASS 金额不一致不能写回付款
+PASS 重复付款回执合并同一记录
+PASS 同一回执不同金额重试被拒
+PASS 不同凭证不能重复支付同一费用
+PASS 无权限用户不可查看别人的付款
+PASS 用户只看本人费用
+PASS 部分退款受理不算到账
+PASS 待退款额度参与总额限制
+PASS 退款成功才减少实收
+PASS 异常退款保留额度，不重复出款
+PASS 部分退款合计不超过实付金额
+PASS 旧版确认不能授权新版
+PASS 新版付款不得引用旧版哈希
+PASS 旧款已完整退回后新版本独立付款
+PASS 退款关闭后新退款单可在额度内发起
+20 payment checks passed
+PASS 改期原款沿用前需要新版本人确认
+PASS 同价且本人确认，原款沿用无需二次扣款
+PASS 已沿用款项禁止再次支付
+PASS 费用变化不可自动沿用或补扣
+PASS 真实 HTTP：本地联调页面可访问
+PASS 真实 HTTP：规则解析调用 OR-Tools 生成合成候选
+PASS 真实 HTTP：未知需求不生成候选
+PASS 真实 HTTP：无主理人权限不能发布报价
+PASS 真实 HTTP：4/4 到账，场馆未回执不可出发
+PASS 真实 HTTP：过期回执被拒
+PASS 真实 HTTP：核实有效回执才可出发
+PASS 真实 HTTP：退款处理中立即禁止出发
+PASS 真实 HTTP：仅本人实收和退款对账
+PASS 真实 HTTP：版本变更后旧回执不得使用
+PASS 真实 HTTP：原款未结清，禁止自动二次扣款
+PASS 授权范围、本人身份筛选；GBTI默认不进入匹配
+PASS 撤回授权后偏好不再被读取
+PASS 未审核知识不能公开
+PASS 新版本待审核时旧公开版本不继续提供（保守策略）
+PASS 失效供给不可调用
+PASS 到场盖章和双方同场独立
+PASS 双方各自确认后关系才成立
+PASS 未核实到场不可发章
+PASS 贡献采纳与公开授权分离，可撤回
+PASS MCP SDK 真实握手与只读工具发现
+PASS MCP 不读取未审核或非公开知识
+PASS MCP 排除过期供给并标注合成样本
+PASS MCP 四人满员没有回执不可出发
+PASS MCP 拒绝查询非固定演示委托
+Cache is disabled.
+Starting evaluation eval-56r-2026-12-23T12:34:59
+Running 5 test cases (up to 4 at a time)...
+
+[90m┌────────────────────────────────────────────────────────────[39m[90m┬────────────────────────────────────────────────────────────┐[39m
+[90m│[39m[1m[34m request                                                    [39m[22m[90m│[39m[1m[34m [wego-local-rule-parser] {{request}}                       [39m[22m[90m│[39m
+[90m├────────────────────────────────────────────────────────────[39m[90m┼────────────────────────────────────────────────────────────┤[39m
+[90m│[39m 周三晚上7点南山模拟器，预算200元以内，必须支持左手         [90m│[39m [PASS]                                                     [90m│[39m
+[90m│[39m                                                            [90m│[39m {"patch":{"kind":"sim","area":"南山","day":"周三","period… [90m│[39m
+[90m├────────────────────────────────────────────────────────────[39m[90m┼────────────────────────────────────────────────────────────┤[39m
+[90m│[39m 如果有人退出怎么办？                                       [90m│[39m [PASS] {"patch":{},"intent":"refund","unknown":""}         [90m│[39m
+[90m├────────────────────────────────────────────────────────────[39m[90m┼────────────────────────────────────────────────────────────┤[39m
+[90m│[39m 我不想被指点，预算不超过300元                              [90m│[39m [PASS]                                                     [90m│[39m
+[90m│[39m                                                            [90m│[39m {"patch":{"vibe":"不主动指点","budget":"自定","limit":300… [90m│[39m
+[90m├────────────────────────────────────────────────────────────[39m[90m┼────────────────────────────────────────────────────────────┤[39m
+[90m│[39m 明晚大概7点左右                                            [90m│[39m [PASS]                                                     [90m│[39m
+[90m│[39m                                                            [90m│[39m {"patch":{"day":"周三","period":"晚上"},"intent":"","unkn… [90m│[39m
+[90m├────────────────────────────────────────────────────────────[39m[90m┼────────────────────────────────────────────────────────────┤[39m
+[90m│[39m 南山还是福田                                               [90m│[39m [PASS]                                                     [90m│[39m
+[90m│[39m                                                            [90m│[39m {"patch":{},"intent":"","unknown":"你想先看哪个区？"}      [90m│[39m
+[90m└────────────────────────────────────────────────────────────[39m[90m┴────────────────────────────────────────────────────────────┘[39m
+✓ Eval complete (ID: eval-56r-2026-12-23T12:34:59)
+
+» View results: promptfoo view
+» Share with your team: https://promptfoo.app
+» Feedback: https://promptfoo.dev/feedback
+
+
+Results:
+  ✓ 5 passed (100%)
+  0 failed (0%)
+  0 errors (0%)
+Duration: 0s (concurrency: 4)
+
+PASS 知识问题 → 已确认结构化需求
+PASS OR-Tools 真实求解 → 4 位合成候选
+PASS 报价 → 四人分别确认与模拟平台款
+PASS 4/4 待场馆 → 核实回执后才可出发
+PASS 真实 HTTP 模拟到场 → 盖章 → 双向同场
+PASS 体验反馈 → 授权贡献 → 审核知识 → 下一次调用记录
+PASS integrated MCP receives approved synthetic knowledge from earlier loop
+Playwright: NOT RUN (browser download 403, system executable absent).

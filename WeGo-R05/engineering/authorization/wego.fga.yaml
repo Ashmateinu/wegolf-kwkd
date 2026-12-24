@@ -1,0 +1,114 @@
+name: WeGo synthetic authorization model
+model_file: ./wego.fga
+tuples:
+  - {user: 'user:u1', relation: owner, object: 'passport:a'}
+  - user: 'user:u2'
+    relation: shared
+    object: 'passport:a'
+    condition: {name: active_grant, context: {expires_at: '2027-01-01T00:00:00Z'}}
+  - {user: 'user:u1', relation: participant, object: 'invite:ab'}
+  - {user: 'user:u2', relation: participant, object: 'invite:ab'}
+  - {user: 'user:u1', relation: owner, object: 'research_item:q1'}
+  - {user: 'user:reviewer', relation: reviewer, object: 'research_item:q1'}
+  - {user: 'user:reviewer', relation: approved, object: 'research_item:q1'}
+tests:
+  - name: passport only approved card visible and never raw answers
+    check:
+      - user: 'user:u1'
+        object: 'passport:a'
+        assertions: {can_read_raw: true, can_view_card: true}
+      - user: 'user:u2'
+        object: 'passport:a'
+        context: {current_time: '2026-12-23T00:00:00Z'}
+        assertions: {can_read_raw: false, can_view_card: true}
+      - user: 'user:u2'
+        object: 'passport:a'
+        context: {current_time: '2027-01-01T00:00:00Z'}
+        assertions: {can_read_raw: false, can_view_card: false}
+      - user: 'user:u3'
+        object: 'passport:a'
+        assertions: {can_read_raw: false, can_view_card: false}
+  - name: default deny invite and research despite participant or reviewer role
+    check:
+      - user: 'user:u1'
+        object: 'invite:ab'
+        assertions: {can_view: false, can_view_common: false}
+      - user: 'user:reviewer'
+        object: 'research_item:q1'
+        assertions: {can_read: false, can_publish: false}
+  - name: unilateral invite approval is insufficient
+    tuples:
+      - user: 'user:u1'
+        relation: sender_approved
+        object: 'invite:ab'
+        condition: {name: active_grant, context: {expires_at: '2027-01-01T00:00:00Z'}}
+    check:
+      - user: 'user:u1'
+        object: 'invite:ab'
+        context: {current_time: '2026-12-23T00:00:00Z'}
+        assertions: {can_view: false, can_view_common: false}
+  - name: separate bilateral consent and common points
+    tuples:
+      - user: 'user:u1'
+        relation: sender_approved
+        object: 'invite:ab'
+        condition: {name: active_grant, context: {expires_at: '2027-01-01T00:00:00Z'}}
+      - user: 'user:u1'
+        relation: receiver_approved
+        object: 'invite:ab'
+        condition: {name: active_grant, context: {expires_at: '2027-01-01T00:00:00Z'}}
+      - user: 'user:u1'
+        relation: sender_shared_common
+        object: 'invite:ab'
+        condition: {name: active_grant, context: {expires_at: '2027-01-01T00:00:00Z'}}
+    check:
+      - user: 'user:u1'
+        object: 'invite:ab'
+        context: {current_time: '2026-12-23T00:00:00Z'}
+        assertions: {can_view: true, can_view_common: false}
+      - user: 'user:u3'
+        object: 'invite:ab'
+        context: {current_time: '2026-12-23T00:00:00Z'}
+        assertions: {can_view: false, can_view_common: false}
+  - name: fully authorized projection expires at earliest grant
+    tuples:
+      - user: 'user:u1'
+        relation: sender_approved
+        object: 'invite:ab'
+        condition: {name: active_grant, context: {expires_at: '2027-01-01T00:00:00Z'}}
+      - user: 'user:u1'
+        relation: receiver_approved
+        object: 'invite:ab'
+        condition: {name: active_grant, context: {expires_at: '2027-01-01T00:00:00Z'}}
+      - user: 'user:u1'
+        relation: sender_shared_common
+        object: 'invite:ab'
+        condition: {name: active_grant, context: {expires_at: '2027-01-01T00:00:00Z'}}
+      - user: 'user:u1'
+        relation: receiver_shared_common
+        object: 'invite:ab'
+        condition: {name: active_grant, context: {expires_at: '2026-12-24T00:00:00Z'}}
+    check:
+      - user: 'user:u1'
+        object: 'invite:ab'
+        context: {current_time: '2026-12-23T00:00:00Z'}
+        assertions: {can_view: true, can_view_common: true}
+      - user: 'user:u1'
+        object: 'invite:ab'
+        context: {current_time: '2026-12-24T00:00:00Z'}
+        assertions: {can_view: true, can_view_common: false}
+  - name: review and consent both required for independent publication
+    tuples:
+      - user: 'user:reviewer'
+        relation: consented
+        object: 'research_item:q1'
+        condition: {name: active_grant, context: {expires_at: '2027-01-01T00:00:00Z'}}
+    check:
+      - user: 'user:reviewer'
+        object: 'research_item:q1'
+        context: {current_time: '2026-12-23T00:00:00Z'}
+        assertions: {can_read: true, can_publish: true}
+      - user: 'user:reviewer'
+        object: 'research_item:q1'
+        context: {current_time: '2027-01-01T00:00:00Z'}
+        assertions: {can_read: false, can_publish: false}

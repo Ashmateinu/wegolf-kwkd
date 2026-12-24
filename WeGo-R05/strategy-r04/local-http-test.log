@@ -1,0 +1,26 @@
+PASS explicit grant required
+PASS hard budget never relaxed
+PASS candidate never equals departure
+PASS cross-actor read rejected
+PASS stale revision rejected
+PASS explicit hold creates synthetic receipt not booking
+PASS duplicate hold idempotent
+PASS exclusive bay conflict rejected by DB
+PASS same user conflict rejected by DB
+PASS same bay different overlapping interval rejected
+PASS same user different bay and overlapping interval rejected
+PASS adjacent interval accepted
+PASS failed transaction leaves no receipt
+PASS task and receipt survive restart
+PASS revoke releases both resources
+PASS worker checks expiry and releases hold
+PASS no active stale holds
+PASS contribution requires consent
+PASS raw private chat rejected
+PASS curated opt-in contribution pending
+PASS contributor cannot self-review
+PASS review + recorded simulated reuse, no duplicate credit
+PASS contribution receipt owner only
+PASS withdrawal prevents reuse and reverses demo counter
+PASS expired delegation fails closed
+TOTAL 25

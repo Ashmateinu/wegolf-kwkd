@@ -1,0 +1,40 @@
+WeGo R05.1 independent re-verify
+When: 2026-12-24 23:29–23:32 Asia/Shanghai (machine UTC 15:29–15:32)
+Where: unpacked zip WeGo_R05.1_完整研发交接包.zip → /tmp/wego-r05/WeGo-R05
+Node v22.24.0 / npm 10.9.9 / Python 3.12.3
+No production data, no merchant credentials, no paid LLM, no public deploy.
+
+HASHES
+  SHA256SUMS.txt 344/344 OK (FAIL=0 MISSING=0)
+  python3 strategy-r05/build.py: dist/index.html unchanged
+    37fd09f1d4d8a49474ff569ee09e38bce4fec910bf507a10c6e413a4675d21af
+
+README ENTRY TESTS
+  node regression.cjs                         PASS (16)
+  node booking-regression.cjs                 PASS (9)
+  node strategy-r05/compatibility-test.cjs    PASS (22)
+
+ENGINEERING npm run verify
+  npm ci --ignore-scripts                     FAIL (lockfile missing gcp-metadata@7.0.1, gaxios@7.3.1, google-logging-utils@1.2.0 vs npm 10.9.9)
+  workaround: npm install --ignore-scripts --no-package-lock  (lockfile not rewritten)
+  python3 -m venv: required apt python3.12-venv (ensurepip missing on image)
+  npm run verify                              PASS (verify-all.sh exit 0)
+    includes OpenSpec booking, XState, OpenAPI, PGlite SQL, OR-Tools, payment, carry,
+    local HTTP, Commons, MCP, Promptfoo 5/5 local rules, e2e, agent-policy, primary-privacy,
+    deepseek-adapter (mock only)
+
+ADDITIONAL NON-PAID (R02 changelog / engineering README)
+  node engineering/gap-r04-test.mjs           PASS (25)
+  privacy venv + privacy_guard.py --self-test PASS (8/8 Presidio)
+  WEGO_PRIVACY_PYTHON=... privacy-provider-e2e.mjs  PASS (2)
+  fga v0.8.0 model test authorization/wego.fga.yaml PASS (6 tests / 26 checks)
+  playwright install chromium + tests/browser_smoke.py  PASS
+    (package notes historical 403; this environment downloaded Chromium 151.0.7922.34)
+
+NOT RUN
+  WEGO_ENABLE_PAID_DEEPSEEK / real DeepSeek API   skipped (paid third-party; requires human approval)
+  production payment, venue, identity, public release   skipped (handoff forbids)
+
+PRODUCT CODE
+  No implementation change. All listed tests passed against the frozen zip.
+  Internal prototype not copied over repo-root GitHub Pages quiz files.

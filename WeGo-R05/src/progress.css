@@ -1,0 +1,33 @@
+/* Independent, current-version evidence; quiet text replaces decorative rails. */
+body.chat #now .reply .panel.bookingProgress4 {
+  border:0;
+  border-radius:0;
+  background:transparent;
+  padding:0;
+  margin:16px 0 8px;
+  overflow:visible;
+}
+body.chat #now .bookingProgress4 ol {
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px 20px;
+  margin:0;
+  padding:0 0 12px;
+}
+body.chat #now .bookingProgress4 li {display:flex;gap:9px;min-width:0;align-items:flex-start}
+body.chat #now .bookingProgress4 li > div {min-width:0}
+body.chat #now .bookingProgress4 .progressName4 {display:block;color:#a99b8d;font:400 12px/1.6 var(--zh);margin-bottom:2px}
+body.chat #now .bookingProgress4 strong {display:block;color:#e3d7cc;font:400 13px/1.6 var(--zh)}
+body.chat #now .bookingProgress4 li small {display:block;color:#bbae9f;font:400 12px/1.6 var(--zh)}
+body.chat #now .bookingProgress4 .progressDot4 {display:block;flex:0 0 7px;width:7px;height:7px;box-sizing:border-box;margin-top:6px;border:1px solid #65574a;border-radius:50%}
+body.chat #now .bookingProgress4 [data-status=done] .progressDot4 {background:#c28d67;border-color:#c28d67}
+body.chat #now .bookingProgress4 [data-status=current] .progressDot4 {border-color:#c9b29e}
+body.chat #now .bookingProgress4 [data-status=pending] strong {color:#a99b8d}
+body.chat #now .bookingProgress4 .lineBtn {border:0;border-top:1px solid #362e28;padding:6px 0;min-height:44px;font-size:12px}
+body.chat #now .bookingProgress4 .lineBtn > div {display:flex;align-items:center;flex-wrap:wrap;column-gap:12px}
+body.chat #now .bookingProgress4 .lineBtn small {margin:0;font-size:11px;line-height:1.6}
+@media(max-width:359px) {
+ body.chat #now .bookingProgress4 ol {gap:12px 12px}
+ body.chat #now .bookingProgress4 .lineBtn > div {column-gap:8px}
+}

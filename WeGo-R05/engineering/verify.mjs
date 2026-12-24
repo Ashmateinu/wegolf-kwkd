@@ -1,0 +1,32 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import * as XState from 'xstate';
+import {PGlite} from '@electric-sql/pglite';
+import SwaggerParser from '@apidevtools/swagger-parser';
+globalThis.XState=XState; await import('./round-machine.js');
+const results=[];
+function check(name,fn){fn();results.push({name,pass:true});console.log('PASS',name)}
+let actor=WeGoRoundLab.create();
+const send=type=>actor.send({type});
+check('4/4 已确认已付款但无场馆回执不可出发',()=>{send('CONFIRM_ALL');assert.equal(WeGoRoundLab.canDepart(actor.getSnapshot()),false)});
+check('有效回执后才可出发',()=>{send('RECEIPT');assert(WeGoRoundLab.canDepart(actor.getSnapshot()))});
+check('改期失效且原款未自动按新版本核实',()=>{send('CHANGE');assert(!WeGoRoundLab.canDepart(actor.getSnapshot()));assert.equal(actor.getSnapshot().context.payments,0)});
+check('回执不能跳过逐人确认',()=>{send('RECEIPT');assert.equal(actor.getSnapshot().value,'waiting')});
+check('回执到期失效',()=>{send('CONFIRM_ALL');send('RECEIPT');actor.send({type:'TICK',seconds:121});assert(!WeGoRoundLab.canDepart(actor.getSnapshot()))});
+check('未到场不盖章',()=>{send('STAMP');assert(!actor.getSnapshot().context.stamp)});
+check('到场与双向同场分开',()=>{send('RECEIPT');send('ARRIVE');send('STAMP');assert(actor.getSnapshot().context.stamp);assert(!actor.getSnapshot().context.mutual);send('MUTUAL');assert(actor.getSnapshot().context.mutual)});
+actor=WeGoRoundLab.create();send('CONFIRM_ALL');send('REFUND');
+check('退款后不能复活成局',()=>{send('RECEIPT');assert(!WeGoRoundLab.canDepart(actor.getSnapshot()));assert.equal(actor.getSnapshot().value,'refunded')});
+await SwaggerParser.validate('./openapi.json');results.push({name:'OpenAPI 3.1 接口结构校验',pass:true});console.log('PASS OpenAPI 3.1');
+const db=new PGlite();await db.exec(fs.readFileSync('schema.sql','utf8'));
+await db.exec("INSERT INTO rounds VALUES ('r1',1,'slotA','waiting'),('r2',1,'slotA','waiting'); INSERT INTO reservations VALUES ('r1','u1','slotA',1); INSERT INTO payments VALUES ('p1','r1','u1',1,'v1',2000,false); INSERT INTO refunds VALUES ('rf1','p1',2000); INSERT INTO attendance VALUES ('r1','u1',true); INSERT INTO stamps (round_id,user_id) VALUES ('r1','u1');");
+async function reject(name,sql){await assert.rejects(db.exec(sql));results.push({name,pass:true});console.log('PASS',name)}
+await reject('同一时段同一人不能占两个球局',"INSERT INTO reservations VALUES ('r2','u1','slotA',1)");
+await reject('同一席位不能重复占用',"INSERT INTO reservations VALUES ('r1','u2','slotA',1)");
+await reject('同一付款不能重复退款',"INSERT INTO refunds VALUES ('rf2','p1',2000)");
+await reject('同一活动章不能重复发放',"INSERT INTO stamps (round_id,user_id) VALUES ('r1','u1')");
+await reject('缺到场记录不能发章',"INSERT INTO stamps (round_id,user_id) VALUES ('r1','u9')");
+await db.exec("INSERT INTO attendance VALUES ('r1','u8',false)");
+await reject('未核实到场不能发章',"INSERT INTO stamps (round_id,user_id) VALUES ('r1','u8')");
+await db.close();
+fs.writeFileSync('../dist/engineering/verification.js','window.WegoResults='+JSON.stringify(results)+';\n');

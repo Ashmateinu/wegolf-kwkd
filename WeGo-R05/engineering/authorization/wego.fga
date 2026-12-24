@@ -1,0 +1,30 @@
+model
+  schema 1.1
+type user
+type passport
+  relations
+    define owner: [user]
+    define shared: [user with active_grant]
+    define can_read_raw: owner
+    define can_view_card: owner or shared
+type invite
+  relations
+    define participant: [user]
+    define sender_approved: [user with active_grant]
+    define receiver_approved: [user with active_grant]
+    define sender_shared_common: [user with active_grant]
+    define receiver_shared_common: [user with active_grant]
+    define can_view: participant and sender_approved and receiver_approved
+    define can_view_common: can_view and sender_shared_common and receiver_shared_common
+type research_item
+  relations
+    define owner: [user]
+    define reviewer: [user]
+    define consented: [user with active_grant]
+    define approved: [user]
+    define can_read: owner or (reviewer and consented)
+    define can_publish: reviewer and consented and approved
+
+condition active_grant(current_time: timestamp, expires_at: timestamp) {
+  current_time < expires_at
+}

@@ -1,0 +1,9 @@
+PASS opening date preview leaves original notice valid until explicit pause
+PASS reschedule is gated after preview and does not duplicate payment or confirm venue
+PASS denied reschedule comparison continues to invalidate old notice
+PASS replacement labels dropped player and candidate, but only accepts own agreement
+PASS fixed companion can only be re-invited through reschedule, not replaced
+PASS fee-induced change shows original invalidated and original budget only
+PASS drop then browse reschedule keeps the same order and hard conditions, with no new pause or billing
+PASS collapsed detail after primary CTA; top part excludes unchanged venue, roster and charges
+PASS drop and preview re-check recorded visibility, never cached unmasked names

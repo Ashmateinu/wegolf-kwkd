@@ -1,0 +1,12 @@
+const fs=require('fs'),path=require('path'),vm=require('vm');
+const root=__dirname,read=n=>fs.readFileSync(path.join(root,n),'utf8');
+const modules=JSON.parse(read('modules.json'));
+const code=modules.map(m=>read(m+'.js')).join('\n');
+new vm.Script(code);
+let prefix=read('template-prefix.txt');
+for(const css of ['passport.css','polish.css','progress.css'])if(fs.existsSync(path.join(root,css)))prefix=prefix.replace('</style>',read(css)+'</style>');
+let html=prefix+code+read('template-suffix.txt');
+const target=process.argv[2]||path.join(root,'../preview/index.html');
+fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,html);
+if(fs.existsSync(path.join(root,'passport-reference')))fs.cpSync(path.join(root,'passport-reference'),path.join(path.dirname(target),'passport'),{recursive:true});
+console.log(target);

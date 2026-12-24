@@ -1,0 +1,26 @@
+const assert=require('node:assert/strict'),P=require('./delegation.js'),fs=require('node:fs'),vm=require('node:vm');
+let n=0;const check=(s,f)=>{f();n++;console.log('PASS '+s)};
+const p={area:'南山',day:'周三',time:'19:00',kind:'sim',budget:'自定',limit:200},src={id:1,rev:2},t0=10000;
+const make=(c=p)=>P.create(src,c,t0,'T01'),cur=(c=p,rev=2)=>({...src,rev,p:c});
+check('knowledge Q001 only, explicit mixed request not captured',()=>{assert(P.knowledge('一个人打高尔夫怎么找球友？'));assert(!P.knowledge('一个人怎么找球友，帮我找周三晚场'))});
+check('unknown budget blocks delegation',()=>assert.throws(()=>make({...p,budget:'常规',limit:undefined})));
+check('unknown date blocks delegation',()=>assert.throws(()=>make({...p,day:''})));
+check('non-numeric budget blocks delegation',()=>assert.throws(()=>make({...p,limit:'200'})));
+check('explicit local scope, no booking or notification',()=>{const a=make();assert.equal(a.scope,'LOCAL_SYNTHETIC_CHECK');assert.equal(a.actualBooking,false);assert.equal(a.actualNotification,false)});
+check('fixture may match only within constraints',()=>{let a=P.check(make(),cur(),t0+1);assert.equal(a.state,'candidate');assert.equal(a.candidate.source,'synthetic');assert.equal(a.candidate.status,'unverified');assert.equal(a.actualBooking,false);});
+check('hard budget not relaxed',()=>{let p2={...p,limit:100};assert.equal(P.check(make(p2),cur(p2),t0+1).state,'no_match')});
+check('area and venue type not relaxed',()=>{let p2={...p,area:'龙岗',kind:'course'};assert.equal(P.check(make(p2),cur(p2),t0+1).state,'no_match')});
+check('guidance boundary not silently relaxed',()=>{let p2={...p,vibe:'先问再说'};assert.equal(P.check(make(p2),cur(p2),t0+1).state,'no_match')});
+check('stale revision invalidates even similar condition',()=>assert.equal(P.check(make(),cur(p,3),t0+1).state,'stale'));
+check('condition change without revision fails safe',()=>assert.equal(P.check(make(),cur({...p,limit:300}),t0+1).state,'stale'));
+check('expiry removes candidate',()=>{let a=P.check(make(),cur(),t0+1);a=P.check(a,cur(),t0+86400000);assert.equal(a.state,'expired');assert.equal(a.candidate,null)});
+check('cancel revokes and cannot re-check',()=>{const t=P.cancel(make(),t0+1);assert.equal(P.check(t,cur(),t0+2).state,'cancelled')});
+check('repeat fixture idempotent',()=>{let a=P.check(make(),cur(),t0+1),b=P.check(a,cur(),t0+2);assert.deepEqual(a,b)});
+check('unrecognized scope denied',()=>assert.throws(()=>P.check({...make(),scope:'PAY'},cur(),t0+1)));
+const h=fs.readFileSync('dist/index.html','utf8'),js=h.split('<script>').at(-1).split('</script>')[0].replace(/\ntickAll4\(\);\nif\(location\.hash==='#weekly'\)[^\n]+/,'');
+function vmRun(){const node={value:'',querySelectorAll:()=>[],focus(){}};const c=vm.createContext({NodeFilter:{SHOW_TEXT:4},ResizeObserver:class{observe(){} disconnect(){}},matchMedia:()=>({matches:false,addEventListener(){}}),document:{createTreeWalker:()=>({nextNode:()=>null}),querySelector:()=>node,addEventListener(){}},window:{matchMedia:()=>({matches:false,addEventListener(){}}),addEventListener(){}},location:{hash:'',protocol:'http:'},sessionStorage:{getItem(){return null},setItem(){}},setInterval(){},clearTimeout(){},setTimeout(){},URL,console});new vm.Script(js+'\nrender=()=>{modal="";save()};sheet=(t,body,m="sheet")=>{modal=m;window.opened={t,body}};').runInContext(c);return x=>vm.runInContext(x,c);}
+const run=vmRun();
+check('main chat opens knowledge answer without populated intent',()=>{run("startPrompt('一个人打高尔夫怎么找球友？')");assert.equal(run('s.r03Knowledge'),true);assert.equal(run('Object.keys(s.p).length'),0);assert.match(run('s.answer'),/找有明确局型/);assert.match(run('returnToStep()'),/我想找一场球/)});
+check('optional next action opens separate regular dialogue',()=>{run("command('strategyNew')");assert.equal(run('!!s.r03Knowledge'),false);assert.equal(run('s.step'),'ask')});
+check('explicit confirmation and check through integrated UI route',()=>{run("fresh({area:'南山',day:'周三',time:'19:00',kind:'sim',budget:'自定',limit:200},'ask','');command('strategy')");assert.match(run('window.opened.body'),/确认并开启本机演示/);assert.equal(run('!!S.strategyDelegation'),false);run("command('strategyGrant');command('strategyCheck')");assert.equal(run('S.strategyDelegation.state'),'candidate');assert.match(run('window.opened.body'),/不能成局或出发/);assert.equal(run('s.step'),'ask');run("command('strategyCancel')");assert.equal(run('S.strategyDelegation.state'),'cancelled')});
+console.log('TOTAL '+n);

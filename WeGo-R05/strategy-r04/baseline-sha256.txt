@@ -1,0 +1,3 @@
+b7854192ff59fa7c083fbc6ea90d174c46e28a7225dfc9d6e1d4d22bd83a9e7c  strategy-r04/index-r03-frozen.html
+8a80fa71a53655afeb172f30238a2d3a86a0f43c035ef5bd424c5a27650c3196  dist/index.html
+e200e8de959aff02e3cc34fa561f01710d6a57df787fdfcba4fe18c21c6a2f76  engineering/schema.sql

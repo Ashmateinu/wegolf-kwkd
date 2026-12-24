@@ -1,0 +1,37 @@
+const assert=require('node:assert/strict'),P=require('./compatibility.cjs')(require('./compatibility-data.json')),fs=require('node:fs'),vm=require('node:vm');
+let count=0;
+function check(name,fn){fn();count++;console.log('PASS '+name)}
+const score=n=>P.scenario(n);
+check('frozen mapping 22 items, 100 weights; baseline workbook replay',()=>{const r=score('baseline');assert.equal(P.items.length,22);assert.equal(P.items.reduce((s,x)=>s+x.w,0),100);assert.equal(r.score,87.5);assert.equal(r.coverage,.98);assert.equal(r.actualBooking,false)});
+check('aligned response changes score to 91.1',()=>{assert.equal(score('aligned').score,91.1)});
+check('unknown core item cannot rank at 92 percent coverage',()=>{const r=score('missing');assert.equal(r.status,'insufficient');assert.equal(r.coverage,.92);assert.equal(r.score,null)});
+check('unverified supply cannot rank',()=>{assert.equal(score('pending').status,'pending');assert.equal(score('pending').score,null)});
+check('hard conflict cannot be averaged away',()=>{assert.equal(score('conflict').status,'conflict');assert.equal(score('conflict').score,null)});
+check('denied authorization never reads profile',()=>{const p=P.fixture();p.authorization.b=false;Object.defineProperty(p,'a',{get(){throw Error('private profile accessed')}});assert.equal(P.pscore(p).status,'unauthorized')});
+check('new revision cannot use old consent evidence',()=>{const p=P.fixture();p.currentRevision=2;assert.equal(P.pscore(p).status,'stale')});
+check('real data disallowed in experiment',()=>{const p=P.fixture();p.a.source='real';assert.equal(P.pscore(p).status,'disabled')});
+check('zero coefficient is valid data, not unknown',()=>{const p=P.fixture();p.a.fields.T1[0]='周末上午';p.b.fields.T1[0]='平日下午';const r=P.pscore(p);assert.equal(r.coverage,.98);assert.equal(r.items.find(x=>x.id==='T1').contribution,0);assert(r.score<87.5)});
+check('shared wish priority separate from score',()=>{const p=score('priority');assert.equal(p.priority,true);assert.equal(p.score,87.5);const q=P.fixture();q.sharedWish={a:true,b:false,concrete:true,feasible:true,canShare:true};assert.equal(P.pscore(q).priority,false)});
+check('four consistent synthetic profiles -> six comparisons',()=>{const r=score('group');assert.equal(r.status,'comparable');assert.equal(r.pairsChecked,6);assert.equal(r.scores.length,6);assert.equal(r.minimum,85.7);assert.equal(r.mean,90.8);assert.equal(r.actualBooking,false)});
+check('one conflict blocks all of four-person group',()=>{assert.equal(score('group-conflict').status,'conflict');assert.equal(score('group-conflict').rankable,false)});
+check('one unapproved pair leaves group pending',()=>{assert.equal(score('group-pending').status,'pending');assert.equal(score('group-pending').rankable,false)});
+check('duplicate pair is not six-pair coverage',()=>{const p=P.fixture();const r=P.groupScore({simulation:true,supplyVerified:true,supplySource:'synthetic_verified_fixture',members:['a','b','c','d'],pairs:Array.from({length:6},()=>({members:['a','b'],input:p}))});assert.equal(r.status,'pending')});
+check('no actual verified inventory cannot enter group ranking',()=>assert.equal(P.groupScore({simulation:true,supplyVerified:false}).status,'pending'));
+const h=fs.readFileSync('dist/index.html','utf8'),js=h.split('<script>').at(-1).split('</script>')[0].replace(/\ntickAll4\(\);\nif\(location\.hash==='#weekly'\)[^\n]+/,'');
+const node={value:'',querySelectorAll:()=>[],focus(){}};
+const c=vm.createContext({NodeFilter:{SHOW_TEXT:4},ResizeObserver:class{observe(){} disconnect(){}},matchMedia:()=>({matches:false,addEventListener(){}}),document:{createTreeWalker:()=>({nextNode:()=>null}),querySelector:()=>node,addEventListener(){}},window:{matchMedia:()=>({matches:false,addEventListener(){}}),addEventListener(){}},location:{hash:'',protocol:'file:',hostname:''},sessionStorage:{getItem(){return null},setItem(){}},setInterval(){},clearTimeout(){},setTimeout(){},URL,console});
+new vm.Script(js+'\nrender=()=>{modal="";save()};sheet=(t,body,m="sheet")=>{modal=m;window.opened={t,body}};').runInContext(c);
+const run=x=>vm.runInContext(x,c);
+check('personal question does not invent a personal assessment',()=>{run("startPrompt('我和谁打球更合拍？')");assert.equal(run('s.r05Compat.case'),null);assert.match(run('s.answer'),/没有双方明确授权/);assert.equal(run('Object.keys(s.p).length'),0)});
+check('natural dialogue research entry no questionnaire gate or matching intent',()=>{run("startPrompt('相容性试算')");assert.equal(run('s.r05Compat.case'),'baseline');assert.match(run('s.answer'),/虚构球友/);assert(!run('s.answer').includes('87.5'));assert.equal(run('Object.keys(s.p).length'),0);assert.match(run('returnToStep()'),/四人相容性/)});
+check('internal evidence can separately reveal the research score',()=>{run("command('r05Evidence')");assert.match(run('window.opened.body'),/87.5/);assert.match(run('window.opened.body'),/98%/)});
+check('hard conflict rendered conversationally, no booking',()=>{run("command('r05Case:conflict')");assert.match(run('s.answer'),/本次不推荐/);assert.equal(run('Object.keys(s.p).length'),0)});
+check('four-person case and minority conflict',()=>{run("command('r05Case:group');command('r05Case:group-conflict')");assert.match(run('s.answer'),/排除这整个四人组合/)});
+(async()=>{const{createLocalApi}=await import('../engineering/local-api.mjs');const api=await createLocalApi({now:()=>Date.parse('2026-12-24T12:00:00Z')});try{
+ await new Promise(r=>api.server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+api.server.address().port;
+ const r=await fetch(url+'/demo/r05/compatibility',{method:'POST',headers:{'content-type':'application/json','x-demo-actor':'demo-host'},body:JSON.stringify({scenario:'baseline'})});const j=await r.json();
+ check('real HTTP local endpoint returns same score; browser code and server share model',()=>{assert.equal(r.status,200);assert.equal(j.result.score,87.5);assert(j.simulation)});
+ const bad=await fetch(url+'/demo/r05/compatibility',{method:'POST',headers:{'content-type':'application/json','x-demo-actor':'u1'},body:JSON.stringify({scenario:'baseline'})});
+ const raw=await fetch(url+'/demo/r05/compatibility',{method:'POST',headers:{'content-type':'application/json','x-demo-actor':'demo-host'},body:JSON.stringify({scenario:'baseline',raw:'synthetic forbidden'})});
+ check('endpoint rejects unapproved actor and arbitrary raw input',()=>{assert.equal(bad.status,400);assert.equal(raw.status,400)});
+ }finally{await api.close()}console.log('TOTAL '+count)})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,12 @@
+PASS offline panel clearly labelled
+PASS offline cannot skip candidate
+PASS offline candidate-hold-conflict flow
+PASS offline release
+PASS knowledge answer optional feedback; no matching intent created
+PASS real HTTP serves identical R04 user HTML
+PASS real UI grant through HTTP
+PASS real UI hold has receipt but no departure
+PASS another demo actor cannot claim occupied sample
+PASS return to own actor and revoke
+PASS opt-in, synthetic reviewer, reuse, withdrawal from UI through real HTTP
+TOTAL 11

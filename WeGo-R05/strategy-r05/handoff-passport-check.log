@@ -1,0 +1,5 @@
+PASS Club two requested entries removed, remaining items preserved
+PASS original identity detail and Tour attendance preserved
+PASS original passport CSS/assets unchanged
+PASS private source, private build, and deployed public passport files equal
+PASS no superseded compact CSS or symlinks

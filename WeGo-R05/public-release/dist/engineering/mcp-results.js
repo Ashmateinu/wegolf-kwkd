@@ -1,0 +1,1 @@
+window.WegoMcp=[{"name":"MCP SDK 真实握手与只读工具发现","pass":true},{"name":"MCP 不读取未审核或非公开知识","pass":true},{"name":"MCP 排除过期供给并标注合成样本","pass":true},{"name":"MCP 四人满员没有回执不可出发","pass":true},{"name":"MCP 拒绝查询非固定演示委托","pass":true}];

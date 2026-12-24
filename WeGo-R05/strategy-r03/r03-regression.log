@@ -1,0 +1,25 @@
+PASS expired exit: withdraw, denied, appeal, accepted, arrived refund
+PASS full group without venue receipt, free exit and timeout
+PASS qualified arrival+stamp+both confirmed preserved, seeded Passport counts isolated
+PASS private prototype does not call AI
+PASS asset and shortcut hint
+PASS incomplete request asks once and exposes a clearly unbookable candidate
+PASS quick pick sends only the clicked option without changing a hard budget
+PASS soft chip reranks with readiness and confirmed data unchanged
+PASS hard style cannot be silently removed, missing left-hand compatibility cannot book
+PASS R02 card after time selection is still a preview with no order action
+PASS R02 real candidate hierarchy separates locked constraints from preferences and disclosure
+PASS the blind box uses the former home verification slot; verification remains in profile
+PASS R03 single assent and mismatched availability cannot generate a booking
+PASS R03 mutual allows only shared slots and creates one explicit two-person draft
+PASS R03 cannot widen shared choices or replace the specific companion
+PASS R03 four people without venue cannot depart, receipt and bilateral co-play gates Passport
+PASS opening date preview leaves original notice valid until explicit pause
+PASS reschedule is gated after preview and does not duplicate payment or confirm venue
+PASS denied reschedule comparison continues to invalidate old notice
+PASS replacement labels dropped player and candidate, but only accepts own agreement
+PASS fixed companion can only be re-invited through reschedule, not replaced
+PASS fee-induced change shows original invalidated and original budget only
+PASS drop then browse reschedule keeps the same order and hard conditions, with no new pause or billing
+PASS collapsed detail after primary CTA; top part excludes unchanged venue, roster and charges
+PASS drop and preview re-check recorded visibility, never cached unmasked names

@@ -1,0 +1,2 @@
+PASS 实际 HTTP → Presidio 拦截 → 本地规则；模型供应商零请求
+PASS 实际 HTTP → Presidio 放行 → 模拟 DeepSeek JSON 建议，未真实外发、未自动应用

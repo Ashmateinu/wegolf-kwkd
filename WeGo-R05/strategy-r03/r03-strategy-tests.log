@@ -1,0 +1,19 @@
+PASS knowledge Q001 only, explicit mixed request not captured
+PASS unknown budget blocks delegation
+PASS unknown date blocks delegation
+PASS non-numeric budget blocks delegation
+PASS explicit local scope, no booking or notification
+PASS fixture may match only within constraints
+PASS hard budget not relaxed
+PASS area and venue type not relaxed
+PASS guidance boundary not silently relaxed
+PASS stale revision invalidates even similar condition
+PASS condition change without revision fails safe
+PASS expiry removes candidate
+PASS cancel revokes and cannot re-check
+PASS repeat fixture idempotent
+PASS unrecognized scope denied
+PASS main chat opens knowledge answer without populated intent
+PASS optional next action opens separate regular dialogue
+PASS explicit confirmation and check through integrated UI route
+TOTAL 18

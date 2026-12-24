@@ -1,0 +1,4 @@
+/* Full book surface; the parent retains only its existing bottom navigation. */
+body.passport{overflow:hidden}
+.passportFrame{position:fixed;inset:0 0 auto;width:100%;height:calc(100dvh - 76px - var(--safe,0px));border:0;display:block;background:#111;z-index:0}
+@supports not (height:100dvh){.passportFrame{height:calc(100vh - 76px - var(--safe,0px))}}

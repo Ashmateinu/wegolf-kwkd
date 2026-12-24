@@ -1,0 +1,24 @@
+.tuneStudio .orbStage{margin-bottom:8px}
+.tuneStudio .orbStage .ball{width:var(--ball-size);height:var(--ball-size)}
+.tuneStudio>small{display:block;color:var(--muted);font:400 13px/20px var(--zh);margin:8px 0 14px}
+.tuneStudio .tuneRow{display:grid;grid-template-columns:4em minmax(0,1fr) 3.4em;align-items:center;gap:14px;text-align:left;font:400 15px/24px var(--zh);min-height:50px}
+.tuneStudio .tuneValue{display:flex;justify-content:flex-end;align-items:center;gap:5px;font-size:14px;color:var(--muted)}
+.tuneStudio .brand-number{font-size:20px;color:var(--ink)}
+.tuneStudio input[type=range]{
+ -webkit-appearance:none;appearance:none;width:100%;min-width:0;height:44px;
+ padding:0;margin:0;border:0;cursor:pointer;touch-action:pan-y;accent-color:var(--accent);
+ background:linear-gradient(to right,var(--accent) var(--fill),#534e49 var(--fill)) center/100% 3px no-repeat
+}
+.tuneStudio input::-webkit-slider-thumb{
+ -webkit-appearance:none;appearance:none;border:0;width:17px;height:17px;
+ border-radius:50%;background:var(--ink)
+}
+.tuneStudio input::-moz-range-thumb{border:0;width:17px;height:17px;border-radius:50%;background:var(--ink)}
+.tuneStudio input:active::-webkit-slider-thumb{box-shadow:0 0 0 6px #eb521a30}
+.tuneStudio input:active::-moz-range-thumb{box-shadow:0 0 0 6px #eb521a30}
+@media(max-height:740px){
+ .tuneStudio .orbStage{height:150px}
+ .tuneStudio>small{margin:6px 0 8px}
+ .tuneStudio .tuneRow{min-height:44px}
+}
+@media(max-width:359px){.tuneStudio .tuneRow{gap:9px;font-size:14px}}

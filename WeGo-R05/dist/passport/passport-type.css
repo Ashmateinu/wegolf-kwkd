@@ -1,0 +1,244 @@
+/* Passport print hierarchy. The original WG faces, italic numerals and book
+   geometry remain in the reference stylesheet. Short leaves scroll naturally. */
+.app.has-book > .book-shell > .page {
+  --print-ink:#2d241d;
+  --print-muted:#756658;
+  --print-rule:#90755c33;
+  --line:var(--print-rule);
+  color:var(--print-ink);
+  font-size:13px;
+  line-height:1.65;
+  letter-spacing:0;
+  padding:22px 24px 24px;
+  scrollbar-gutter:stable;
+  scroll-padding-block:20px;
+  container-type:inline-size;
+}
+
+.page .page-head {
+  align-items:baseline;
+  gap:16px;
+  margin:0 0 8px;
+}
+.page .page-head h1 {
+  min-width:0;
+  margin:0;
+  font-size:20px;
+  font-weight:500;
+  line-height:1.35;
+  letter-spacing:.015em;
+  text-wrap:balance;
+}
+.page .page-no {
+  flex:none;
+  font-size:13px;
+  line-height:1.3;
+  color:#a16443;
+  letter-spacing:.02em;
+}
+.app.has-book > .book-shell > .page > .chapter-note {
+  margin:0 0 24px;
+  padding:0 0 16px;
+  border-bottom:1px solid var(--print-rule);
+  font-size:12px;
+  font-weight:400;
+  line-height:1.65;
+  letter-spacing:.02em;
+  color:var(--print-muted);
+  text-wrap:pretty;
+}
+
+/* Identity: portrait and signature form one column; name, role and serial
+   form a second. Labels stay in a steady left column at every screen height. */
+.page.identity-page .profile-top {
+  grid-template-columns:clamp(88px,34%,114px) minmax(0,1fr);
+  align-items:center;
+  gap:20px;
+  margin:0 0 20px;
+}
+.page.identity-page .portrait-paper,
+.page.identity-page .avatar-placeholder {
+  width:100%;
+  height:auto;
+  aspect-ratio:1;
+  object-fit:cover;
+}
+.page.identity-page .signature {
+  margin:7px 0 0;
+  line-height:1;
+}
+.page.identity-page .signature-art {
+  display:block;
+  width:92%;
+  max-width:96px;
+  height:auto;
+  max-height:28px;
+}
+.page.identity-page .profile-top h2 {
+  margin:0 0 5px;
+  color:var(--print-ink);
+  font-size:24px;
+  font-weight:500;
+  line-height:1.2;
+  letter-spacing:-.015em;
+  overflow-wrap:anywhere;
+}
+.page.identity-page .profile-top p {
+  font-size:12px!important;
+  line-height:1.5;
+  letter-spacing:.025em;
+  color:var(--print-muted)!important;
+}
+.page.identity-page .profile-top .paper-note {
+  margin-top:18px!important;
+  font-size:10px;
+  line-height:1.6;
+  letter-spacing:.08em;
+  color:var(--print-muted);
+}
+.page.identity-page .profile-top .paper-note .num {
+  margin-top:3px;
+  font-size:15px!important;
+  line-height:1.2;
+  letter-spacing:.025em;
+  color:var(--print-muted)!important;
+}
+.page .data-list,
+.page.identity-page > .data-list {
+  grid-template-columns:minmax(0,1fr);
+  gap:0;
+  margin:0;
+}
+.page .data-row,
+.page.identity-page > .data-list > .data-row {
+  display:grid;
+  grid-template-columns:44% minmax(0,1fr);
+  align-items:baseline;
+  gap:12px;
+  min-height:40px;
+  padding:9px 0;
+  border-bottom:1px solid var(--print-rule);
+}
+.page .data-row dt {
+  font-size:12px;
+  font-weight:400;
+  line-height:1.6;
+  letter-spacing:.015em;
+  color:var(--print-muted);
+}
+.page .data-row dd {
+  min-width:0;
+  margin:0;
+  font-size:13px;
+  font-weight:500;
+  line-height:1.5;
+  letter-spacing:0;
+  color:var(--print-ink);
+  overflow-wrap:anywhere;
+}
+.page .data-row.is-unfilled dd{color:#a49687;font-weight:400}
+.page.identity-page .page-head h1{font-size:18px;color:#594536}
+
+/* Chapter entries align to one text edge. Expanded contents remain part of
+   the printed page, with a quieter second level and generous line spacing. */
+.page .row,
+.page.identity-page > .passport-detail > .row {
+  align-items:center;
+  gap:12px;
+  min-height:64px;
+  padding:15px 0;
+}
+.page .row > .icon {
+  width:20px;
+  height:20px;
+  flex:0 0 20px;
+}
+.page .row .text {min-width:0;line-height:1.5}
+.page .row strong {
+  font-size:14px;
+  font-weight:500;
+  line-height:1.5;
+  letter-spacing:.015em;
+}
+.page .row small {
+  margin-top:4px;
+  font-size:12px;
+  font-weight:400;
+  line-height:1.65;
+  letter-spacing:0;
+  color:var(--print-muted);
+  text-wrap:pretty;
+}
+.page .row > .chev {width:14px;height:14px;flex-basis:14px;opacity:.7}
+.page .passport-detail .detail-content {
+  padding:0 0 22px 32px;
+  gap:14px;
+  color:var(--print-muted);
+}
+.page .detail-line {
+  align-items:baseline;
+  gap:4px 10px;
+  padding:3px 0;
+  font-size:13px;
+  line-height:1.6;
+}
+.page .detail-line > span {font-weight:500;color:var(--print-ink)}
+.page .detail-line small {font-size:12px;line-height:1.65;color:var(--print-muted)}
+.page .detail-action,
+.page .detail-link {
+  min-height:44px;
+  padding:8px 0;
+  font-size:12px;
+  font-weight:500;
+  line-height:1.5;
+  text-underline-offset:4px;
+  text-decoration-thickness:1px;
+}
+.page .detail-content .row {min-height:56px;padding:12px 0;gap:10px}
+.page .detail-content .row strong {font-size:14px;line-height:1.5}
+.page .detail-content .row small {font-size:12px}
+.page .match-record-note {font-size:11px;line-height:1.75;color:var(--print-muted)}
+.page .page-bottom,
+.page.identity-page .page-bottom,
+.page.identity-page:has(>.passport-detail[open]) .page-bottom {
+  position:static;
+  padding-top:24px;
+  margin-top:auto;
+  background:transparent;
+}
+.page .page-bottom .primary {
+  font-size:13px;
+  font-weight:500;
+  line-height:1.5;
+  letter-spacing:.025em;
+}
+.page.identity-page .page-bottom,
+.page.identity-page:has(>.passport-detail[open]) .page-bottom{
+ position:sticky;bottom:-24px;z-index:4;padding:12px 0 20px;
+ background:linear-gradient(to bottom,#F2E4D500,#F2E4D5 12px);
+}
+.page.identity-page{scroll-padding-bottom:88px}
+
+.page.journey-page .collection-heading {align-items:flex-start;gap:14px}
+.page.journey-page .collection-heading .paper-note {font-size:11px;line-height:1.6;letter-spacing:.035em}
+.page.journey-page .collection-count {gap:8px;margin-top:7px;align-items:baseline}
+.page.journey-page .collection-count .num {font-size:30px;line-height:1}
+.page.journey-page .collection-count > span:last-child {font-size:11px;line-height:1.6}
+.page.journey-page .collection-hint {font-size:10px;line-height:1.8;color:var(--print-muted)}
+.page.journey-page .collection-footnote {font-size:10px;line-height:1.7;letter-spacing:.02em;color:var(--print-muted)}
+
+@media(max-width:390px) {
+  .app.has-book > .book-shell > .page {padding:20px 18px 22px}
+}
+/* A short viewport makes the physical book narrower even on desktop. Size
+   type to the printed leaf, instead of compressing all data to fit its height. */
+@container(max-width:280px) {
+  .page .page-head {gap:10px}
+  .page .page-head h1 {font-size:18px;letter-spacing:0}
+  .page .page-no {font-size:13px}
+  .page.identity-page .profile-top {gap:16px}
+  .page.identity-page .profile-top h2 {font-size:23px}
+  .page .passport-detail .detail-content {padding-left:0}
+  .page.journey-page .collection-heading {flex-wrap:wrap}
+  .page.journey-page .collection-hint {text-align:left;white-space:normal}
+}

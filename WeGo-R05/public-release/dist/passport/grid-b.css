@@ -1,0 +1,20 @@
+/* Match the page anchors without changing the book, font, or controls. */
+.app.has-book>.book-shell{
+ --b-paper-inline:24px;--b-paper-top:14px;--b-head-gap:6px;
+}
+.app.has-book>.book-shell>:is(.page,.page.identity-page){
+ padding-inline:var(--b-paper-inline);padding-block-start:var(--b-paper-top);
+}
+.app.has-book>.book-shell>.page .page-head{
+ margin-block-end:var(--b-head-gap);
+}
+.app.has-book>.book-shell>.page>.chapter-note{
+ padding-block-end:8px;
+ border-block-end:1px solid var(--line);
+}
+@media(max-width:390px){
+ .app.has-book>.book-shell{--b-paper-inline:18px}
+}
+@media(max-height:645px){
+ .app.has-book>.book-shell{--b-paper-top:12px}
+}
